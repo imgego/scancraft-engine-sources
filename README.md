@@ -14,7 +14,8 @@ Engine release: **`windows-cuda-cc0b61dfa96e`** — source archives are attached
 
 **Not included:** the video codec libraries FFmpeg, x264, x265 and libde265. The engine reads photos only; the
 libraries that link to these codecs load empty placeholder libraries written for ScanCraft instead (`stubs/`),
-which contain no codec code.
+which contain no codec code. The NVIDIA cuBLAS, cuSOLVER and cuSPARSE libraries are not included either: the
+engine does not call them, and empty placeholders that report "not initialized" take their file names.
 
 The NVIDIA CUDA libraries (NVIDIA End User License Agreement) and Intel oneMKL (Intel Simplified Software
 License) are redistributable binary-only components; their license texts are in `licenses/`.
@@ -50,10 +51,7 @@ License) are redistributable binary-only components; their license texts are in 
 | libccolamd | 3.3.4 | `h8c1c262_7100102` | BSD-3-Clause | runtime library | [upstream](https://github.com/DrTimothyAldenDavis/SuiteSparse/archive/v7.10.1.tar.gz) | [recipe](recipes/libccolamd) |
 | libcholmod | 5.3.1 | `hdf2ebef_7100102` | LGPL-2.1-or-later AND GPL-2.0-or-later AND Apache-2.0 | runtime library | [libcholmod-5.3.1--v7.10.1.tar.gz](../../releases/download/windows-cuda-cc0b61dfa96e/libcholmod-5.3.1--v7.10.1.tar.gz) | [recipe](recipes/libcholmod) |
 | libcolamd | 3.3.4 | `h8c1c262_7100102` | BSD-3-Clause | runtime library | [upstream](https://github.com/DrTimothyAldenDavis/SuiteSparse/archive/v7.10.1.tar.gz) | [recipe](recipes/libcolamd) |
-| libcublas | 12.9.2.10 | `hac47afa_0` | LicenseRef-NVIDIA-End-User-License-Agreement | runtime library | [upstream](https://developer.download.nvidia.com/compute/cuda/redist/libcublas/windows-x86_64/libcublas-windows-x86_64-12.9.2.10-archive.zip) | [recipe](recipes/libcublas) |
 | libcurl | 8.24.0 | `hbbc124c_0` | curl | runtime library | [upstream](http://curl.haxx.se/download/curl-8.24.0.tar.bz2) | [recipe](recipes/libcurl) |
-| libcusolver | 11.7.5.82 | `hac47afa_2` | LicenseRef-NVIDIA-End-User-License-Agreement | runtime library | [upstream](https://developer.download.nvidia.com/compute/cuda/redist/libcusolver/windows-x86_64/libcusolver-windows-x86_64-11.7.5.82-archive.zip) | [recipe](recipes/libcusolver) |
-| libcusparse | 12.5.10.65 | `hac47afa_2` | LicenseRef-NVIDIA-End-User-License-Agreement | runtime library | [upstream](https://developer.download.nvidia.com/compute/cuda/redist/libcusparse/windows-x86_64/libcusparse-windows-x86_64-12.5.10.65-archive.zip) | [recipe](recipes/libcusparse) |
 | libdav1d7 | 1.5.5 | `h7a3f0e1_0` | BSD-2-Clause | runtime library | [upstream](https://code.videolan.org/videolan/dav1d/-/archive/1.5.5/dav1d-1.5.5.tar.gz) | [recipe](recipes/libdav1d7) |
 | libdeflate | 1.27 | `h22eda64_0` | MIT | runtime library | [upstream](https://github.com/ebiggers/libdeflate/archive/v1.27.tar.gz) | [recipe](recipes/libdeflate) |
 | libexpat | 2.11.0 | `h5461014_0` | MIT | runtime library | [upstream](https://github.com/libexpat/libexpat/releases/download/R_2_11_0/expat-2.11.0.tar.xz) | [recipe](recipes/libexpat) |
@@ -66,7 +64,6 @@ License) are redistributable binary-only components; their license texts are in 
 | libjxl | 0.13.0 | `h932607e_0` | BSD-3-Clause | runtime library | [upstream](https://github.com/libjxl/libjxl/archive/v0.13.0.tar.gz)<br>[upstream](https://github.com/google/skcms/archive/96d9171c94b937a1b5f0293de7309ac16311b722.tar.gz)<br>[upstream](https://github.com/libjpeg-turbo/libjpeg-turbo/archive/8ecba3647edb6dd940463fedf38ca33a8e2a73d1.tar.gz) | [recipe](recipes/libjxl) |
 | liblapack | 3.11.0 | `12_hf9ab0e9_mkl` | BSD-3-Clause | runtime library | [upstream](https://github.com/Reference-LAPACK/lapack/archive/v3.11.0.tar.gz)<br>[upstream](https://github.com/isuruf/vecLibFort/archive/99af8640e98c829b41c3235e3706760cd5696fe4.tar.gz) | [recipe](recipes/liblapack) |
 | liblzma | 5.8.5 | `h6590445_0` | 0BSD | runtime library | [upstream](https://github.com/tukaani-project/xz/releases/download/v5.8.5/xz-5.8.5.tar.gz) | [recipe](recipes/liblzma) |
-| libnvjitlink | 12.9.86 | `hac47afa_2` | LicenseRef-NVIDIA-End-User-License-Agreement | runtime library | [upstream](https://developer.download.nvidia.com/compute/cuda/redist/libnvjitlink/windows-x86_64/libnvjitlink-windows-x86_64-12.9.86-archive.zip) | [recipe](recipes/libnvjitlink) |
 | libopencolorio | 2.6.0 | `h78898c5_9` | BSD-3-Clause | runtime library | [upstream](https://github.com/AcademySoftwareFoundation/OpenImageIO/releases/download/v3.2.3.0/OpenImageIO-3.2.3.0.tar.gz)<br>[upstream](https://github.com/AcademySoftwareFoundation/OpenColorIO/releases/download/v2.6.0/OpenColorIO-2.6.0.tar.gz) | [recipe](recipes/libopencolorio) |
 | libopencv | 5.1.0 | `qt6_h19b02ac_601` | Apache-2.0 | runtime library | [upstream](https://github.com/opencv/opencv/archive/5.1.0.tar.gz)<br>[upstream](https://github.com/opencv/opencv_contrib/archive/5.1.0.tar.gz)<br>[upstream](https://github.com/opencv/opencv_extra/raw/master/testdata/highgui/video/VID00003-20100701-2204.avi) | [recipe](recipes/libopencv) |
 | libopenimageio | 3.2.3.0 | `h29f8342_0` | Apache-2.0 | runtime library | [upstream](https://github.com/AcademySoftwareFoundation/OpenImageIO/releases/download/v3.2.3.0/OpenImageIO-3.2.3.0.tar.gz)<br>[upstream](https://github.com/AcademySoftwareFoundation/OpenColorIO/releases/download/v2.6.0/OpenColorIO-2.6.0.tar.gz) | [recipe](recipes/libopenimageio) |
@@ -83,7 +80,6 @@ License) are redistributable binary-only components; their license texts are in 
 | libultrahdr | 2.0.2 | `h2a08c50_0` | Apache-2.0 | runtime library | [upstream](https://github.com/google/libultrahdr/archive/refs/tags/v2.0.2.tar.gz) | [recipe](recipes/libultrahdr) |
 | libwebp-base | 1.6.0 | `h4d5522a_1` | BSD-3-Clause | runtime library | [upstream](http://storage.googleapis.com/downloads.webmproject.org/releases/webp/libwebp-1.6.0.tar.gz) | [recipe](recipes/libwebp-base) |
 | libzlib | 1.3.2 | `h6590445_4` | Zlib | runtime library | [upstream](http://zlib.net/zlib-1.3.2.tar.gz) | [recipe](recipes/libzlib) |
-| llvm-openmp | 23.1.7 | `ha52be66_0` | Apache-2.0 WITH LLVM-exception | runtime library | [upstream](https://github.com/llvm/llvm-project/archive/refs/tags/llvmorg-23.1.7.zip) | [recipe](recipes/llvm-openmp) |
 | minizip | 4.2.2 | `h4751c50_3` | Zlib | runtime library | [upstream](https://github.com/zlib-ng/minizip-ng/archive/4.2.2/minizip-4.2.2.tar.gz) | [recipe](recipes/minizip) |
 | mkl | 2026.2.1 | `h5461014_12` | LicenseRef-IntelSimplifiedSoftwareOct2022 | runtime library | see recipe | [recipe](recipes/mkl) |
 | mpfr | 4.2.2 | `hb393127_1` | LGPL-3.0-only | runtime library | [mpfr-4.2.2--mpfr-4.2.2.tar.gz](../../releases/download/windows-cuda-cc0b61dfa96e/mpfr-4.2.2--mpfr-4.2.2.tar.gz) | [recipe](recipes/mpfr) |
