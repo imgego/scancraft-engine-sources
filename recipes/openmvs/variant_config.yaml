@@ -1,0 +1,22 @@
+__cuda: __cuda
+c_compiler: vs2022
+c_stdlib: vs
+channel_sources: conda-forge
+channel_targets: conda-forge main
+cuda_compiler: cuda-nvcc
+cuda_compiler_version: '12.9'
+cxx_compiler: vs2022
+eigen_abi_devel: 5.0.1
+gmp: '6'
+libboost_devel: '1.90'
+libjpeg_turbo: '3'
+libjxl: '0.13'
+libopencv: 5.1.0
+libpng: '1.6'
+libtiff: '4.7'
+microarch_level: 1
+mpfr: '4'
+sdl2: '2'
+target_platform: win-64
+tinyxml2: '11.0'
+zlib: '1'

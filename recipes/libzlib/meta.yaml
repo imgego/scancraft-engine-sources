@@ -1,0 +1,64 @@
+# This file created by conda-build 26.9.1
+# ------------------------------------------------
+
+package:
+  name: libzlib
+  version: 1.3.2
+source:
+  url:
+    - http://zlib.net/zlib-1.3.2.tar.gz
+    - https://github.com/madler/zlib/releases/download/v1.3.2/zlib-1.3.2.tar.gz
+    - https://gnupg.org/ftp/gcrypt/zlib/zlib-1.3.2.tar.gz
+  sha256: bb329a0a2cd0274d05519d61c667c062e06990d72e125ee2dfa8de64f0119d16
+  patches:
+    - patches/CVE-2026-85091.patch
+build:
+  run_exports:
+    - libzlib >=1.3.2,<2.0a0
+  number: 4
+  string: h6590445_4
+requirements:
+  build:
+    - vs2022_win-64 19.44.35207 h549d598_45
+    - vs_win-64 2022.14 h549d598_45
+    - vswhere 3.1.7 h40126e0_1
+  run_constrained:
+    - zlib 1.3.2 *_4
+  host:
+    - ucrt 10.0.26100.0 h57928b3_0
+    - vc 14.5 h17caf24_45
+    - vc14_runtime 14.52.37029 hfcedb63_45
+    - vcomp14 14.52.37029 h54d7a3b_45
+  run:
+    - ucrt >=10.0.20348.0
+    - vc >=14.3,<15
+    - vc14_runtime >=14.44.35211
+test:
+  commands:
+    - if not exist %LIBRARY_BIN%\zlib.dll exit 1
+    - if not exist %PREFIX%\zlib.dll exit 1
+about:
+  home: http://zlib.net/
+  license: Zlib
+  summary: Massively spiffy yet delicately unobtrusive compression library
+  license_family: Other
+  license_file: LICENSE
+  description: 'zlib is designed to be a free, general-purpose, lossless data-compression
+
+    library for use on virtually any computer hardware and operating system.
+
+    '
+  doc_url: http://zlib.net/manual.html
+  dev_url: https://github.com/madler/zlib
+extra:
+  recipe-maintainers:
+    - groutr
+    - isuruf
+    - msarahan
+    - ocefpaf
+  feedstock-name: zlib
+  final: true
+  copy_test_source_files: true
+  flow_run_id: github_47151999934
+  remote_url: https://github.com/conda-forge/zlib-feedstock
+  sha: 7b9eee4ca8f47dcb1443b6f220bf3e77e98e0b0a

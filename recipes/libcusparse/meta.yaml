@@ -1,0 +1,59 @@
+# This file created by conda-build 25.9.0
+# ------------------------------------------------
+
+package:
+  name: libcusparse
+  version: 12.5.10.65
+source:
+  url: https://developer.download.nvidia.com/compute/cuda/redist/libcusparse/windows-x86_64/libcusparse-windows-x86_64-12.5.10.65-archive.zip
+  sha256: abb4bfc01198f82fbc956773ccb98c578c03027b6ad425e829355be0c0a11a4a
+build:
+  number: '2'
+  binary_relocation: false
+  noarch: false
+  noarch_python: false
+  python_version_independent: false
+  string: hac47afa_2
+requirements:
+  build:
+    - vs2022_win-64 19.44.35207 ha74f236_32
+    - vs_win-64 2022.14 ha74f236_32
+    - vswhere 3.1.7 h40126e0_1
+  host:
+    - cuda-version 12.9 h4f385c5_3
+    - libnvjitlink 12.9.86 hac47afa_2
+    - ucrt 10.0.26100.0 h57928b3_0
+    - vc 14.3 h2b53caa_32
+    - vc14_runtime 14.44.35208 h818238b_32
+    - vcomp14 14.44.35208 h818238b_32
+  run:
+    - cuda-version >=12.9,<12.10.0a0
+    - libnvjitlink >=12.9.86,<13.0a0
+    - ucrt >=10.0.20348.0
+    - vc >=14.3,<15
+    - vc14_runtime >=14.44.35208
+test:
+  requires: null
+  files:
+    - test-rpath.sh
+  commands:
+    - if not exist %LIBRARY_BIN%\cusparse*.dll exit 1
+about:
+  home: https://developer.nvidia.com/cusparse
+  license_file: LICENSE
+  license: LicenseRef-NVIDIA-End-User-License-Agreement
+  license_url: https://docs.nvidia.com/cuda/eula/index.html
+  summary: CUDA Sparse Matrix Library
+  description: 'cuSPARSE - Basic Linear Algebra for Sparse Matrices on NVIDIA GPUs
+
+    '
+  doc_url: https://docs.nvidia.com/cuda/cusparse/index.html
+extra:
+  feedstock-name: libcusparse
+  recipe-maintainers:
+    - conda-forge/cuda
+  final: true
+  copy_test_source_files: true
+  flow_run_id: azure_20251021.1.1
+  remote_url: https://github.com/conda-forge/libcusparse-feedstock
+  sha: f65816c853fe137388bf8b85088e956dbb350682

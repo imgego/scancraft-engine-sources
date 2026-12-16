@@ -1,0 +1,218 @@
+# This file created by conda-build 26.7.0
+# ------------------------------------------------
+
+package:
+  name: libfaiss
+  version: 1.14.3
+source:
+  url: https://github.com/facebookresearch/faiss/archive/v1.14.3.tar.gz
+  sha256: 7f3c4ed9aec3bd7524382862f5fcbd4d8984e2a8979ff3bdb2c0bcea5144149e
+  patches:
+    - patches/0001-adapt-header-target-directory-to-outputname.patch
+    - patches/0002-skip-test_stress-for-GPU-on-windows.patch
+    - patches/0003-enable-building-libfaiss_avx2-without-libfaiss.patch
+    - patches/0004-increase-tolerance-for-marginally-failing-test.patch
+    - patches/0005-add-bigobj-to-swigfaiss-compile-options-on-windows.patch
+    - patches/0006-no-more-Release-subfolder.patch
+    - patches/0007-don-t-hide-faiss-gpu-symbols-on-windows.patch
+    - patches/0008-don-t-rely-on-luck-for-initialization-order-on-win-C.patch
+    - patches/0009-fix-a-MSVC-problem.patch
+    - patches/0010-disable-loading-different-library-flavours-based-on-.patch
+    - patches/0011-build-Metal-backend-as-shared-library.patch
+    - patches/0012-fall-back-to-CPU-for-Metal-only-contrib-ground-truth.patch
+    - patches/0013-undef-small-macro-before-MergeNetworkWarp.patch
+    - patches/0014-install-selected-simd-flavour-as-libfaiss.patch
+build:
+  string: cuda129ha330450_201_cuda
+  ignore_run_exports_from: null
+  run_exports:
+    - libfaiss =*=*_cuda
+    - libfaiss >=1.14.3,<1.15.0a0
+  number: 201
+requirements:
+  build:
+    - bzip2 1.0.8 h0ad9c76_10
+    - ca-certificates 2026.7.22 h4c7d964_0
+    - cmake 4.4.2 hdcbee5b_0
+    - cuda-cccl_win-64 12.9.27 h57928b3_0
+    - cuda-crt-dev_win-64 12.9.86 h57928b3_2
+    - cuda-crt-tools 12.9.86 h57928b3_2
+    - cuda-cudart 12.9.79 he0c23c2_0
+    - cuda-cudart-dev 12.9.79 he0c23c2_0
+    - cuda-cudart-dev_win-64 12.9.79 he0c23c2_0
+    - cuda-cudart-static 12.9.79 he0c23c2_0
+    - cuda-cudart-static_win-64 12.9.79 he0c23c2_0
+    - cuda-cudart_win-64 12.9.79 he0c23c2_0
+    - cuda-nvcc-dev_win-64 12.9.86 h36c15f3_2
+    - cuda-nvcc-impl 12.9.86 h53cbb54_2
+    - cuda-nvcc-tools 12.9.86 he0c23c2_2
+    - cuda-nvcc_win-64 12.9.86 hd70436c_6
+    - cuda-nvvm-dev_win-64 12.9.86 h57928b3_2
+    - cuda-nvvm-impl 12.9.86 h2466b09_2
+    - cuda-nvvm-tools 12.9.86 h2466b09_2
+    - cuda-version 12.9 h4f385c5_3
+    - icu 78.3 h5112557_2
+    - krb5 1.22.2 h719d79b_1
+    - libcurl 8.21.0 hdb0ef4a_4
+    - libexpat 2.8.1 hac47afa_1
+    - liblzma 5.8.3 hfd05255_1
+    - libnvptxcompiler-dev 12.9.86 h57928b3_2
+    - libnvptxcompiler-dev_win-64 12.9.86 h57928b3_2
+    - libpsl 0.23.1 h9b16d47_0
+    - libssh2 1.11.1 h9aa295b_0
+    - libuv 1.52.1 h6a83c73_1
+    - libzlib 1.3.2 hfd05255_3
+    - ninja 1.13.2 h477610d_0
+    - openssl 3.6.3 hf411b9b_1
+    - ucrt 10.0.26100.0 h57928b3_0
+    - vc 14.5 ha367084_41
+    - vc14_runtime 14.51.36247 habf1de7_41
+    - vcomp14 14.51.36247 habf1de7_41
+    - vs2022_win-64 19.44.35207 ha74f236_41
+    - vs_win-64 2022.14 ha74f236_41
+    - vswhere 3.1.7 h40126e0_1
+    - zstd 1.5.7 h534d264_6
+  host:
+    - cuda-cccl_win-64 12.9.27 h57928b3_0
+    - cuda-crt-dev_win-64 12.9.86 h57928b3_2
+    - cuda-cudart 12.9.79 he0c23c2_0
+    - cuda-cudart-dev 12.9.79 he0c23c2_0
+    - cuda-cudart-dev_win-64 12.9.79 he0c23c2_0
+    - cuda-cudart-static 12.9.79 he0c23c2_0
+    - cuda-cudart-static_win-64 12.9.79 he0c23c2_0
+    - cuda-cudart_win-64 12.9.79 he0c23c2_0
+    - cuda-nvrtc 12.9.86 hac47afa_1
+    - cuda-profiler-api 12.9.79 h57928b3_1
+    - cuda-version 12.9 h4f385c5_3
+    - libblas 3.9.0 14_h6c93730_netlib
+    - libcublas 12.9.2.10 hac47afa_0
+    - libcublas-dev 12.9.2.10 hac47afa_0
+    - libcurand 10.3.10.19 hac47afa_1
+    - libcurand-dev 10.3.10.19 hac47afa_1
+    - liblapack 3.9.0 14_h018ca30_netlib
+    - ucrt 10.0.26100.0 h57928b3_0
+    - vc 14.5 ha367084_41
+    - vc14_runtime 14.51.36247 habf1de7_41
+    - vcomp14 14.51.36247 habf1de7_41
+  run:
+    - cuda-cudart >=12.9.79,<13.0a0
+    - cuda-version >=12.9,<13
+    - libblas >=3.9.0,<4.0a0
+    - libcublas >=12.9.2.10,<13.0a0
+    - libcurand >=10.3.10.19,<11.0a0
+    - liblapack >=3.9.0,<4.0a0
+    - ucrt >=10.0.20348.0
+    - vc >=14.3,<15
+    - vc14_runtime >=14.44.35208
+  run_constrained:
+    - faiss-cpu <0.0a0
+    - faiss-proc =*=cuda
+test:
+  commands:
+    - if not exist %LIBRARY_BIN%\faiss.dll exit 1
+    - if not exist %LIBRARY_LIB%\faiss.lib exit 1
+    - if exist %LIBRARY_LIB%\faiss_gpu.lib exit 1
+    - if not exist %LIBRARY_INC%\faiss\AutoTune.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\Clustering.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\IVFlib.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\Index.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\Index2Layer.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\IndexAdditiveQuantizer.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\IndexAdditiveQuantizerFastScan.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\IndexBinary.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\IndexBinaryFlat.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\IndexBinaryFromFloat.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\IndexBinaryHNSW.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\IndexBinaryHash.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\IndexBinaryIVF.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\IndexFastScan.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\IndexFlat.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\IndexFlatCodes.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\IndexHNSW.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\IndexIDMap.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\IndexIVF.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\IndexIVFAdditiveQuantizer.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\IndexIVFAdditiveQuantizerFastScan.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\IndexIVFFastScan.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\IndexIVFFlat.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\IndexIVFIndependentQuantizer.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\IndexIVFPQ.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\IndexIVFPQFastScan.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\IndexIVFPQR.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\IndexIVFSpectralHash.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\IndexLSH.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\IndexLattice.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\IndexNNDescent.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\IndexNSG.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\IndexNeuralNetCodec.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\IndexPQ.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\IndexPQFastScan.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\IndexPreTransform.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\IndexRefine.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\IndexReplicas.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\IndexRowwiseMinMax.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\IndexScalarQuantizer.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\IndexShards.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\IndexShardsIVF.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\MatrixStats.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\MetaIndexes.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\MetricType.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\VectorTransform.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\clone_index.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\index_factory.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\index_io.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\gpu\GpuAutoTune.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\gpu\GpuCloner.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\gpu\GpuClonerOptions.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\gpu\GpuDistance.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\gpu\GpuFaissAssert.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\gpu\GpuIcmEncoder.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\gpu\GpuIndex.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\gpu\GpuIndexBinaryFlat.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\gpu\GpuIndexFlat.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\gpu\GpuIndexIVF.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\gpu\GpuIndexIVFFlat.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\gpu\GpuIndexIVFPQ.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\gpu\GpuIndexIVFScalarQuantizer.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\gpu\GpuIndicesOptions.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\gpu\GpuResources.h exit 1
+    - if not exist %LIBRARY_INC%\faiss\gpu\StandardGpuResources.h exit 1
+    - if not exist %LIBRARY_LIB%\cmake\faiss\faiss-targets.cmake exit 1
+about:
+  home: https://github.com/facebookresearch/faiss
+  license: MIT
+  license_family: MIT
+  license_file: LICENSE
+  summary: A library for efficient similarity search and clustering of dense vectors.
+  description: 'Faiss is a library for efficient similarity search and clustering
+    of dense vectors.
+
+    It contains algorithms that search in sets of vectors of any size, up to ones
+    that
+
+    possibly do not fit in RAM. It also contains supporting code for evaluation and
+
+    parameter tuning. Faiss is written in C++ with complete wrappers for Python/numpy.
+
+    Some of the most useful algorithms are implemented on the GPU. It is developed
+    by
+
+    [Facebook AI Research](https://research.fb.com/category/facebook-ai-research-fair/).
+
+
+    The BLAS/LAPACK implementation can be selected at runtime by installing
+
+    the desired libblas/liblapack variant.
+
+    '
+  doc_url: https://faiss.ai/
+  dev_url: https://github.com/facebookresearch/faiss
+extra:
+  recipe-maintainers:
+    - h-vetinari
+    - weiji14
+  final: true
+  copy_test_source_files: true
+  flow_run_id: github_31547237276
+  remote_url: https://github.com/conda-forge/faiss-split-feedstock
+  sha: 07340ae130be5c415f51ea23cb815f04ca5da175

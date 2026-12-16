@@ -1,0 +1,120 @@
+recipe:
+  schema_version: 1
+  context:
+    name: vcglib
+    version: '2025.07'
+  package:
+    name: vcglib
+    version: '2025.07'
+  source:
+  - url: https://github.com/cnr-isti-vclab/vcglib/archive/refs/tags/2025.07.tar.gz
+    sha256: e49fc9342d5476b3e39a5e1939b965b57c91d7a17b4f97b8c5eaf01228b16cf0
+    patches:
+    - use-conda-forge-openfbx.patch
+  build:
+    number: 0
+    string: h6f35b4f_0
+    script:
+    - xcopy /E /I /Q vcg %LIBRARY_INC%\vcglib\vcg
+    - xcopy /E /I /Q wrap %LIBRARY_INC%\vcglib\wrap
+    - xcopy /E /I /Q img %LIBRARY_INC%\vcglib\img
+    - rmdir /S /Q %LIBRARY_INC%\vcglib\wrap\openfbx
+    noarch: generic
+  requirements:
+    run:
+    - __win
+    - eigen
+    - openfbx
+  tests:
+  - package_contents:
+      files:
+        exists:
+        - Library/include/vcglib/vcg/complex/complex.h
+        - Library/include/vcglib/wrap/io_trimesh/import_ply.h
+        - Library/include/vcglib/wrap/io_trimesh/import_fbx.h
+        not_exists:
+        - '**/vcglib/wrap/openfbx/**'
+        - '**/vcglib/eigenlib/**'
+  - script: cl /nologo /std:c++17 /EHsc /Zs /I%LIBRARY_INC%\vcglib /I%LIBRARY_INC%\eigen3 /I%LIBRARY_INC% test.cpp
+    requirements:
+      run:
+      - vs2022_win-64
+    files:
+      recipe:
+      - test.cpp
+  about:
+    homepage: https://vcg.isti.cnr.it/vcglib/
+    repository: https://github.com/cnr-isti-vclab/vcglib
+    license: GPL-3.0-or-later AND GPL-2.0-or-later AND MIT AND MPL-2.0
+    license_file:
+    - LICENSE.txt
+    - wrap/newuoa/include/newuoa.h
+    - wrap/tsai/tsaimethods.h
+    - wrap/nanoply/include/nanoply.hpp
+    summary: The VCG Library, a C++ template library for triangle and tetrahedral meshes
+    description: |-
+      Header-only C++ library for the manipulation, processing, cleaning and
+      simplification of triangle meshes (used by MeshLab and OpenMVS). Headers
+      are installed under include/vcglib and use conda-forge's eigen and
+      openfbx.
+  extra:
+    recipe-maintainers:
+    - Tobias-Fischer
+build_configuration:
+  target_platform: noarch
+  host_platform:
+    platform: win-64
+    virtual_packages:
+    - __win=10.0.20348=0
+    - __archspec=1=x86_64_v3
+  build_platform:
+    platform: win-64
+    virtual_packages:
+    - __win=10.0.20348=0
+    - __archspec=1=x86_64_v3
+  variant:
+    __win: __win
+    channel_sources: conda-forge
+    channel_targets: conda-forge main
+    cxx_compiler: vs2022
+    target_platform: noarch
+  hash:
+    hash: 6f35b4f
+  directories:
+    host_prefix: D:\bld\bld\rattler-build_vcglib_1793678554\h_env
+    build_prefix: D:\bld\bld\rattler-build_vcglib_1793678554\build_env
+    work_dir: D:\bld\bld\rattler-build_vcglib_1793678554\work
+    build_dir: D:\bld\bld\rattler-build_vcglib_1793678554
+  channels:
+  - https://conda.anaconda.org/conda-forge
+  channel_priority: strict
+  solve_strategy: highest
+  timestamp: 2026-11-03T04:02:34.1944031Z
+  subpackages:
+    vcglib:
+      name: vcglib
+      version: '2025.07'
+      build_string: h6f35b4f_0
+  packaging_settings:
+    archive_type: conda
+    compression_level: 15
+finalized_dependencies:
+  build: null
+  host: null
+  run:
+    depends:
+    - source: __win
+    - source: eigen
+    - source: openfbx
+    constraints: []
+finalized_sources:
+- url: https://github.com/cnr-isti-vclab/vcglib/archive/refs/tags/2025.07.tar.gz
+  sha256: e49fc9342d5476b3e39a5e1939b965b57c91d7a17b4f97b8c5eaf01228b16cf0
+  patches:
+  - use-conda-forge-openfbx.patch
+system_tools:
+  rattler-build: 0.80.0
+extra_meta:
+  flow_run_id: github_41575625165
+  remote_url: https://github.com/conda-forge/vcglib-feedstock
+  sha: 648d8c50bdc1a663e6d4edc2331a1fa9bb4cf135

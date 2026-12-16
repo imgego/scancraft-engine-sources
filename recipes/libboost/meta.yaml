@@ -1,0 +1,221 @@
+# This file created by conda-build 26.9.1
+# ------------------------------------------------
+
+package:
+  name: libboost
+  version: 1.90.0
+source:
+  url: https://archives.boost.io/release/1.90.0/source/boost_1_90_0.tar.bz2
+  sha256: 49551aff3b22cbc5c5a9ed3dbc92f0e23ea50a0f7325b0d198b705e8ee3fc305
+  patches:
+    - patches/0001-Add-default-value-for-cxx-and-cxxflags-options-for-t.patch
+build:
+  number: '6'
+  script: install-lib.bat
+  noarch: false
+  noarch_python: false
+  python_version_independent: false
+  string: h1fe4b00_6
+requirements:
+  build:
+    - vs2022_win-64 19.44.35207 h549d598_45
+    - vs_win-64 2022.14 h549d598_45
+    - vswhere 3.1.7 h40126e0_1
+  host:
+    - bzip2 1.0.8 h0ad9c76_10
+    - libiconv 1.18 hc1393d2_3
+    - liblzma 5.8.3 hfd05255_1
+    - liblzma-devel 5.8.3 hfd05255_1
+    - libzlib 1.3.2 hfd05255_3
+    - ucrt 10.0.26100.0 h57928b3_0
+    - vc 14.5 h17caf24_45
+    - vc14_runtime 14.52.37029 hfcedb63_45
+    - vcomp14 14.52.37029 h54d7a3b_45
+    - zlib 1.3.2 hfd05255_3
+    - zstd 1.6.0 h49982e4_0
+  run_constrained:
+    - __win >=10
+    - boost-cpp <0.0a0
+  run:
+    - bzip2 >=1.0.8,<2.0a0
+    - libiconv >=1.18,<2.0a0
+    - liblzma >=5.8.3,<6.0a0
+    - libzlib >=1.3.2,<2.0a0
+    - ucrt >=10.0.20348.0
+    - vc >=14.3,<15
+    - vc14_runtime >=14.44.35211
+    - zstd >=1.6.0,<1.7.0a0
+test:
+  commands:
+    - if exist %LIBRARY_INC%\boost exit 1
+    - if exist %LIBRARY_LIB%\cmake\Boost-1.90.0 exit 1
+    - if not exist %LIBRARY_BIN%\boost_atomic.dll exit 1
+    - if not exist %LIBRARY_LIB%\boost_atomic.lib exit 1
+    - if exist %LIBRARY_LIB%\libboost_atomic.lib exit 1
+    - if exist %LIBRARY_LIB%\cmake\boost_atomic-1.90.0 exit 1
+    - if not exist %LIBRARY_BIN%\boost_charconv.dll exit 1
+    - if not exist %LIBRARY_LIB%\boost_charconv.lib exit 1
+    - if exist %LIBRARY_LIB%\libboost_charconv.lib exit 1
+    - if exist %LIBRARY_LIB%\cmake\boost_charconv-1.90.0 exit 1
+    - if not exist %LIBRARY_BIN%\boost_chrono.dll exit 1
+    - if not exist %LIBRARY_LIB%\boost_chrono.lib exit 1
+    - if exist %LIBRARY_LIB%\libboost_chrono.lib exit 1
+    - if exist %LIBRARY_LIB%\cmake\boost_chrono-1.90.0 exit 1
+    - if not exist %LIBRARY_BIN%\boost_cobalt.dll exit 1
+    - if not exist %LIBRARY_LIB%\boost_cobalt.lib exit 1
+    - if exist %LIBRARY_LIB%\libboost_cobalt.lib exit 1
+    - if exist %LIBRARY_LIB%\cmake\boost_cobalt-1.90.0 exit 1
+    - if not exist %LIBRARY_BIN%\boost_container.dll exit 1
+    - if not exist %LIBRARY_LIB%\boost_container.lib exit 1
+    - if exist %LIBRARY_LIB%\libboost_container.lib exit 1
+    - if exist %LIBRARY_LIB%\cmake\boost_container-1.90.0 exit 1
+    - if not exist %LIBRARY_BIN%\boost_context.dll exit 1
+    - if not exist %LIBRARY_LIB%\boost_context.lib exit 1
+    - if exist %LIBRARY_LIB%\libboost_context.lib exit 1
+    - if exist %LIBRARY_LIB%\cmake\boost_context-1.90.0 exit 1
+    - if not exist %LIBRARY_BIN%\boost_contract.dll exit 1
+    - if not exist %LIBRARY_LIB%\boost_contract.lib exit 1
+    - if exist %LIBRARY_LIB%\libboost_contract.lib exit 1
+    - if exist %LIBRARY_LIB%\cmake\boost_contract-1.90.0 exit 1
+    - if not exist %LIBRARY_BIN%\boost_coroutine.dll exit 1
+    - if not exist %LIBRARY_LIB%\boost_coroutine.lib exit 1
+    - if exist %LIBRARY_LIB%\libboost_coroutine.lib exit 1
+    - if exist %LIBRARY_LIB%\cmake\boost_coroutine-1.90.0 exit 1
+    - if not exist %LIBRARY_BIN%\boost_date_time.dll exit 1
+    - if not exist %LIBRARY_LIB%\boost_date_time.lib exit 1
+    - if exist %LIBRARY_LIB%\libboost_date_time.lib exit 1
+    - if exist %LIBRARY_LIB%\cmake\boost_date_time-1.90.0 exit 1
+    - if not exist %LIBRARY_BIN%\boost_filesystem.dll exit 1
+    - if not exist %LIBRARY_LIB%\boost_filesystem.lib exit 1
+    - if exist %LIBRARY_LIB%\libboost_filesystem.lib exit 1
+    - if exist %LIBRARY_LIB%\cmake\boost_filesystem-1.90.0 exit 1
+    - if not exist %LIBRARY_BIN%\boost_graph.dll exit 1
+    - if not exist %LIBRARY_LIB%\boost_graph.lib exit 1
+    - if exist %LIBRARY_LIB%\libboost_graph.lib exit 1
+    - if exist %LIBRARY_LIB%\cmake\boost_graph-1.90.0 exit 1
+    - if not exist %LIBRARY_BIN%\boost_iostreams.dll exit 1
+    - if not exist %LIBRARY_LIB%\boost_iostreams.lib exit 1
+    - if exist %LIBRARY_LIB%\libboost_iostreams.lib exit 1
+    - if exist %LIBRARY_LIB%\cmake\boost_iostreams-1.90.0 exit 1
+    - if not exist %LIBRARY_BIN%\boost_locale.dll exit 1
+    - if not exist %LIBRARY_LIB%\boost_locale.lib exit 1
+    - if exist %LIBRARY_LIB%\libboost_locale.lib exit 1
+    - if exist %LIBRARY_LIB%\cmake\boost_locale-1.90.0 exit 1
+    - if not exist %LIBRARY_BIN%\boost_log.dll exit 1
+    - if not exist %LIBRARY_LIB%\boost_log.lib exit 1
+    - if exist %LIBRARY_LIB%\libboost_log.lib exit 1
+    - if exist %LIBRARY_LIB%\cmake\boost_log-1.90.0 exit 1
+    - if not exist %LIBRARY_BIN%\boost_log_setup.dll exit 1
+    - if not exist %LIBRARY_LIB%\boost_log_setup.lib exit 1
+    - if exist %LIBRARY_LIB%\libboost_log_setup.lib exit 1
+    - if exist %LIBRARY_LIB%\cmake\boost_log_setup-1.90.0 exit 1
+    - if not exist %LIBRARY_BIN%\boost_math_c99.dll exit 1
+    - if not exist %LIBRARY_LIB%\boost_math_c99.lib exit 1
+    - if exist %LIBRARY_LIB%\libboost_math_c99.lib exit 1
+    - if exist %LIBRARY_LIB%\cmake\boost_math_c99-1.90.0 exit 1
+    - if not exist %LIBRARY_BIN%\boost_math_c99f.dll exit 1
+    - if not exist %LIBRARY_LIB%\boost_math_c99f.lib exit 1
+    - if exist %LIBRARY_LIB%\libboost_math_c99f.lib exit 1
+    - if exist %LIBRARY_LIB%\cmake\boost_math_c99f-1.90.0 exit 1
+    - if not exist %LIBRARY_BIN%\boost_math_tr1.dll exit 1
+    - if not exist %LIBRARY_LIB%\boost_math_tr1.lib exit 1
+    - if exist %LIBRARY_LIB%\libboost_math_tr1.lib exit 1
+    - if exist %LIBRARY_LIB%\cmake\boost_math_tr1-1.90.0 exit 1
+    - if not exist %LIBRARY_BIN%\boost_math_tr1f.dll exit 1
+    - if not exist %LIBRARY_LIB%\boost_math_tr1f.lib exit 1
+    - if exist %LIBRARY_LIB%\libboost_math_tr1f.lib exit 1
+    - if exist %LIBRARY_LIB%\cmake\boost_math_tr1f-1.90.0 exit 1
+    - if not exist %LIBRARY_BIN%\boost_prg_exec_monitor.dll exit 1
+    - if not exist %LIBRARY_LIB%\boost_prg_exec_monitor.lib exit 1
+    - if exist %LIBRARY_LIB%\libboost_prg_exec_monitor.lib exit 1
+    - if exist %LIBRARY_LIB%\cmake\boost_prg_exec_monitor-1.90.0 exit 1
+    - if not exist %LIBRARY_BIN%\boost_program_options.dll exit 1
+    - if not exist %LIBRARY_LIB%\boost_program_options.lib exit 1
+    - if exist %LIBRARY_LIB%\libboost_program_options.lib exit 1
+    - if exist %LIBRARY_LIB%\cmake\boost_program_options-1.90.0 exit 1
+    - if not exist %LIBRARY_BIN%\boost_random.dll exit 1
+    - if not exist %LIBRARY_LIB%\boost_random.lib exit 1
+    - if exist %LIBRARY_LIB%\libboost_random.lib exit 1
+    - if exist %LIBRARY_LIB%\cmake\boost_random-1.90.0 exit 1
+    - if not exist %LIBRARY_BIN%\boost_regex.dll exit 1
+    - if not exist %LIBRARY_LIB%\boost_regex.lib exit 1
+    - if exist %LIBRARY_LIB%\libboost_regex.lib exit 1
+    - if exist %LIBRARY_LIB%\cmake\boost_regex-1.90.0 exit 1
+    - if not exist %LIBRARY_BIN%\boost_serialization.dll exit 1
+    - if not exist %LIBRARY_LIB%\boost_serialization.lib exit 1
+    - if exist %LIBRARY_LIB%\libboost_serialization.lib exit 1
+    - if exist %LIBRARY_LIB%\cmake\boost_serialization-1.90.0 exit 1
+    - if not exist %LIBRARY_BIN%\boost_thread.dll exit 1
+    - if not exist %LIBRARY_LIB%\boost_thread.lib exit 1
+    - if exist %LIBRARY_LIB%\libboost_thread.lib exit 1
+    - if exist %LIBRARY_LIB%\cmake\boost_thread-1.90.0 exit 1
+    - if not exist %LIBRARY_BIN%\boost_timer.dll exit 1
+    - if not exist %LIBRARY_LIB%\boost_timer.lib exit 1
+    - if exist %LIBRARY_LIB%\libboost_timer.lib exit 1
+    - if exist %LIBRARY_LIB%\cmake\boost_timer-1.90.0 exit 1
+    - if not exist %LIBRARY_BIN%\boost_type_erasure.dll exit 1
+    - if not exist %LIBRARY_LIB%\boost_type_erasure.lib exit 1
+    - if exist %LIBRARY_LIB%\libboost_type_erasure.lib exit 1
+    - if exist %LIBRARY_LIB%\cmake\boost_type_erasure-1.90.0 exit 1
+    - if not exist %LIBRARY_BIN%\boost_unit_test_framework.dll exit 1
+    - if not exist %LIBRARY_LIB%\boost_unit_test_framework.lib exit 1
+    - if exist %LIBRARY_LIB%\libboost_unit_test_framework.lib exit 1
+    - if exist %LIBRARY_LIB%\cmake\boost_unit_test_framework-1.90.0 exit 1
+    - if not exist %LIBRARY_BIN%\boost_wave.dll exit 1
+    - if not exist %LIBRARY_LIB%\boost_wave.lib exit 1
+    - if exist %LIBRARY_LIB%\libboost_wave.lib exit 1
+    - if exist %LIBRARY_LIB%\cmake\boost_wave-1.90.0 exit 1
+    - if not exist %LIBRARY_BIN%\boost_wserialization.dll exit 1
+    - if not exist %LIBRARY_LIB%\boost_wserialization.lib exit 1
+    - if exist %LIBRARY_LIB%\libboost_wserialization.lib exit 1
+    - if exist %LIBRARY_LIB%\cmake\boost_wserialization-1.90.0 exit 1
+    - if not exist %LIBRARY_BIN%\boost_math_c99l.dll exit 1
+    - if not exist %LIBRARY_LIB%\boost_math_c99l.lib exit 1
+    - if exist %LIBRARY_LIB%\libboost_math_c99l.lib exit 1
+    - if exist %LIBRARY_LIB%\cmake\boost_math_c99l-1.90.0 exit 1
+    - if not exist %LIBRARY_BIN%\boost_math_tr1l.dll exit 1
+    - if not exist %LIBRARY_LIB%\boost_math_tr1l.lib exit 1
+    - if exist %LIBRARY_LIB%\libboost_math_tr1l.lib exit 1
+    - if exist %LIBRARY_LIB%\cmake\boost_math_tr1l-1.90.0 exit 1
+    - if exist %LIBRARY_BIN%\boost_exception.dll exit 1
+    - if exist %LIBRARY_LIB%\boost_exception.lib exit 1
+    - if not exist %LIBRARY_LIB%\libboost_exception.lib exit 1
+    - if exist %LIBRARY_LIB%\cmake\boost_exception-1.90.0 exit 1
+    - if exist %LIBRARY_BIN%\boost_test_exec_monitor.dll exit 1
+    - if exist %LIBRARY_LIB%\boost_test_exec_monitor.lib exit 1
+    - if not exist %LIBRARY_LIB%\libboost_test_exec_monitor.lib exit 1
+    - if exist %LIBRARY_LIB%\cmake\boost_test_exec_monitor-1.90.0 exit 1
+    - if exist %LIBRARY_BIN%\boost_python313.dll exit 1
+    - if exist %LIBRARY_LIB%\boost_python313.lib exit 1
+    - if exist %LIBRARY_LIB%\libboost_python313.lib exit 1
+    - if exist %LIBRARY_LIB%\cmake\boost_python313-1.90.0 exit 1
+    - if exist %LIBRARY_BIN%\boost_numpy313.dll exit 1
+    - if exist %LIBRARY_LIB%\boost_numpy313.lib exit 1
+    - if exist %LIBRARY_LIB%\libboost_numpy313.lib exit 1
+    - if exist %LIBRARY_LIB%\cmake\boost_numpy313-1.90.0 exit 1
+about:
+  home: http://www.boost.org/
+  license: BSL-1.0
+  license_file: LICENSE_1_0.txt
+  summary: Free peer-reviewed portable C++ source libraries.
+  dev_url: https://github.com/boostorg/boost
+  doc_url: https://www.boost.org/doc/
+extra:
+  recipe-maintainers:
+    - beckermr
+    - ccordoba12
+    - h-vetinari
+    - isuruf
+    - jakirkham
+    - jschueller
+    - matthiasdiener
+    - msarahan
+    - ocefpaf
+    - scopatz
+    - xhochy
+  feedstock-name: boost
+  final: true
+  copy_test_source_files: true
+  flow_run_id: azure_20261203.5.1
+  remote_url: https://github.com/conda-forge/boost-feedstock
+  sha: 26f8973d1000d84dc3648b9e3741eb8bd17048c2

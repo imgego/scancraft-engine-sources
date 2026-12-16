@@ -1,0 +1,108 @@
+# This file created by conda-build 26.9.1
+# ------------------------------------------------
+
+package:
+  name: tbb
+  version: 2023.2.0
+source:
+  url: https://github.com/uxlfoundation/oneTBB/archive/refs/tags/v2023.2.0.tar.gz
+  sha256: 80cb62e62defeee67ea1885a6f72d97ac81404f8fde9cded62fb51524808a30c
+  patches:
+    - patches/0001-disable-windows-path-hack-that-s-wrong-for-conda.patch
+    - patches/0002-tcm-install-rules.patch
+    - patches/0003-tbb-process-shutdown.patch
+    - patches/0004-tcm-fix-test-rb.patch
+build:
+  script:
+    - set CMAKE_GENERATOR=Ninja
+    - set CMAKE_GENERATOR_PLATFORM=
+    - set CMAKE_GENERATOR_TOOLSET=
+    - cmake %CMAKE_ARGS% -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=%LIBRARY_PREFIX%
+      -DTBB_DISABLE_HWLOC_AUTOMATIC_SEARCH=OFF -DTCM_BUILD=OFF -DTBB_TEST=OFF -S .
+      -B build
+    - cmake --build build --parallel
+    - cmake --install build --component runtime
+  ignore_run_exports:
+    - libwinpthread
+    - winpthreads
+    - winpthreads-devel
+  number: 0
+  string: hdd624b6_0
+requirements:
+  build:
+    - bzip2 1.0.8 h0ad9c76_10
+    - ca-certificates 2026.10.23 h4c7d964_0
+    - cmake 4.5.1 hb71a0f6_0
+    - icu 75.1 he0c23c2_0
+    - krb5 1.22.2 h719d79b_2
+    - libcurl 8.23.0 hdb0ef4a_0
+    - libexpat 2.9.0 hac47afa_0
+    - libffi 3.7.0 h3d046cb_1
+    - liblzma 5.8.3 hfd05255_1
+    - libmpdec 4.0.0 hfd05255_2
+    - libpsl 0.23.1 h68b289e_3
+    - libsqlite 3.54.1 hf5d6505_101
+    - libssh2 1.11.1 h734d217_2
+    - libuv 1.52.1 h6a83c73_1
+    - libzlib 1.3.2 hfd05255_3
+    - ninja 1.13.2 h477610d_1
+    - openssl 3.6.5 hf411b9b_0
+    - pkgconf 3.0.11 pkg_config_hb996661_0
+    - python 3.15.2 h53f6dd8_100_cp315
+    - python_abi 3.15 9_cp315
+    - tk 8.6.13 h967ab96_4
+    - tzdata 2026e h5d301ff_0
+    - ucrt 10.0.26100.0 h57928b3_0
+    - vc 14.5 hda273ae_44
+    - vc14_runtime 14.51.36247 hb06f545_44
+    - vcomp14 14.51.36247 h1c3f1cb_44
+    - vs2022_win-64 19.44.35207 h5f61962_44
+    - vs_win-64 2022.14 h5f61962_44
+    - vswhere 3.1.7 h40126e0_1
+    - zstd 1.5.7 h534d264_7
+  host:
+    - icu 78.3 h5112557_2
+    - libhwloc 2.15.0 default_hae90fe0_1001
+    - libiconv 1.18 hc1393d2_3
+    - liblzma 5.8.3 hfd05255_1
+    - libwinpthread 12.0.0.r4.gg4f2fc60ca h57928b3_10
+    - libxml2 2.15.4 he095d88_1
+    - libxml2-16 2.15.4 h3cfd58e_1
+    - libzlib 1.3.2 hfd05255_3
+    - ucrt 10.0.26100.0 h57928b3_0
+    - vc 14.5 hda273ae_44
+    - vc14_runtime 14.51.36247 hb06f545_44
+    - vcomp14 14.51.36247 h1c3f1cb_44
+    - winpthreads-devel 12.0.0.r4.gg4f2fc60ca h57928b3_10
+  run:
+    - libhwloc >=2.15.0,<2.15.1.0a0
+    - tcm 1.6.0 hdd624b6_0
+    - ucrt >=10.0.20348.0
+    - vc >=14.3,<15
+    - vc14_runtime >=14.44.35208
+test:
+  requires:
+    - python *
+  commands:
+    - python -c "import ctypes, os; os.add_dll_directory(os.environ['LIBRARY_BIN']);  f
+      = ctypes.cdll['tbb12.dll'].TBB_runtime_version; f.restype = ctypes.c_char_p;
+      v = f().decode(); print(v); assert '2023.2.0' in v"
+about:
+  summary: TBB Libraries
+  license: Apache-2.0
+  license_file:
+    - LICENSE.txt
+    - third-party-programs.txt
+extra:
+  feedstock-name: tbb
+  recipe-maintainers:
+    - AlexVeprev
+    - anton-malakhov
+    - ilya-lavrenov
+    - isaevil
+    - jschueller
+  final: true
+  copy_test_source_files: true
+  flow_run_id: github_44780356803
+  remote_url: https://github.com/conda-forge/tbb-feedstock
+  sha: bb47d6c70495ba6a4b39e73aab3c240ac956ec8d

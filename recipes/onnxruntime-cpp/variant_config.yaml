@@ -1,0 +1,14 @@
+build_platform: win-64
+c_compiler: vs2022
+c_stdlib: vs
+channel_sources: conda-forge
+channel_targets: conda-forge main
+cuda_compiler_version: None
+cxx_compiler: vs2022
+libabseil: '20260817'
+libprotobuf: 7.35.1
+numpy: '2'
+re2: 2025.11.05
+suffix: ''
+target_platform: win-64
+zlib: '1'

@@ -1,0 +1,40 @@
+# This file created by conda-build 26.9.1
+# meta.yaml template originally from:
+# D:\a\ucrt-feedstock\ucrt-feedstock\recipe, last modified Thu Dec 10 07:19:21 2026
+# ------------------------------------------------
+
+package:
+  name: ucrt
+  version: 10.0.28000.0
+source:
+  url: https://go.microsoft.com/fwlink/?linkid=2366210
+  fn: release_WindowsSDK.iso
+  sha256: 40333438696c6ec04aac31d1f268f06e760e92f848cfef8c3ee9ff397436465f
+build:
+  number: '0'
+  string: h57928b3_0
+requirements:
+  build: []
+  host: []
+  run: []
+  run_constrained:
+    - vc14_runtime >=14.29.30037
+    - vs2015_runtime >=14.29.30037
+test:
+  commands:
+    - if not exist %PREFIX%\\ucrtbase.dll exit 1
+    - if not exist %LIBRARY_PREFIX%\\bin\\ucrtbase.dll exit 1
+about:
+  home: https://developer.microsoft.com/en-us/windows/downloads/windows-sdk/
+  license: LicenseRef-MicrosoftWindowsSDK10
+  license_file: LICENSE.txt
+  summary: Redistributable files for Windows SDK. This is only needed Windows <10
+extra:
+  recipe-maintainers:
+    - isuruf
+    - xhochy
+  final: true
+  copy_test_source_files: true
+  flow_run_id: github_48494617087
+  remote_url: https://github.com/conda-forge/ucrt-feedstock
+  sha: f459ed45218c38501e7f3bdae4041abeca1d3081

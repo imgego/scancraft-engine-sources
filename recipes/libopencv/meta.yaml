@@ -1,0 +1,447 @@
+# This file created by conda-build 26.9.1
+# meta.yaml template originally from:
+# D:\a\opencv-feedstock\opencv-feedstock\recipe, last modified Sat Dec  5 15:55:08 2026
+# ------------------------------------------------
+
+package:
+  name: libopencv
+  version: 5.1.0
+source:
+  - url: https://github.com/opencv/opencv/archive/5.1.0.tar.gz
+    fn: opencv-5.1.0.tar.gz
+    sha256: 638c1dae7e37e45afea21aa217dc667ad7cf57acc66cdf652c074f1e0e5ad6d2
+    patches:
+      - patches_opencv/0001-Add-installation-of-pip-metadata-from-cmake.patch
+      - patches_opencv/0002-Also-install-metadata-for-opencv-python-headless.patch
+      - patches_opencv/0003-find-pkgconfig-on-windows.patch
+      - patches_opencv/0004-fix-detection-for-protobuf-23.x.patch
+      - patches_opencv/0005-vsx-add-v_fma-for-v_int32x4.patch
+      - patches_opencv/0006-make-python-loader-relocatable.patch
+      - patches_opencv/0007-fix-python-limited-api-3.11-build.patch
+      - patches_opencv/0008-imgcodecs-avif-fix-CV_CheckEQ-overload-ambiguity-on-MSVC.patch
+  - url: https://github.com/opencv/opencv_contrib/archive/5.1.0.tar.gz
+    fn: opencv_contrib-5.1.0.tar.gz
+    sha256: 6aee68285f0e7b7bf77d3656bc6568820c6f15704860fc0922def357d40ebeff
+    folder: opencv_contrib
+    patches:
+      - patches_opencv_contrib/0001-freetype-use-private-pkg-config-prefix-for-harfbuzz.patch
+      - patches_opencv_contrib/cmake_hdf5_xpile.patch
+  - fn: test.avi
+    url: https://github.com/opencv/opencv_extra/raw/master/testdata/highgui/video/VID00003-20100701-2204.avi
+    sha256: 78884f64b564a3b06dc6ee731ed33b60c6d8cd864cea07f21d94ba0f90c7b310
+build:
+  number: '601'
+  string: qt6_h19b02ac_601
+  run_exports:
+    - libopencv >=5.1.0,<5.1.1.0a0
+  ignore_run_exports_from:
+    - numpy
+    - python
+requirements:
+  build:
+    - bzip2 1.0.8 h0ad9c76_10
+    - ca-certificates 2026.11.20 h4c7d964_0
+    - cmake 4.5.1 hfcf3192_1
+    - icu 75.1 he0c23c2_0
+    - krb5 1.22.3 h1676fb6_1
+    - libcurl 8.23.0 hbbc124c_1
+    - libexpat 2.11.0 h5461014_0
+    - libffi 3.7.0 h3d046cb_1
+    - libglib 2.90.2 h7c262e9_0
+    - libiconv 1.18 hc1393d2_3
+    - libintl 0.22.5 h5728263_4
+    - liblzma 5.8.5 h6590445_0
+    - libpsl 0.23.1 h68b289e_3
+    - libssh2 1.11.1 h432faae_3
+    - libuv 1.52.1 h6a83c73_1
+    - libzlib 1.3.2 h6590445_4
+    - ninja 1.13.2 h477610d_1
+    - openssl 4.1.1 hcddeb53_0
+    - pcre2 10.49 h8466c1e_0
+    - pkg-config 0.29.2 hffdb5b9_1013
+    - ucrt 10.0.26100.0 h57928b3_0
+    - vc 14.5 h17caf24_45
+    - vc14_runtime 14.52.37029 hfcedb63_45
+    - vcomp14 14.52.37029 h54d7a3b_45
+    - vs2022_win-64 19.44.35207 h549d598_45
+    - vs_win-64 2022.14 h549d598_45
+    - vswhere 3.1.7 h40126e0_1
+    - zstd 1.6.0 h49982e4_0
+  host:
+    - _libavif_api 1.4.2 h11686cb_7
+    - aom 3.15.3 pl5321h06fc181_0
+    - aws-c-auth 1.0.4 h6bd8025_2
+    - aws-c-cal 1.0.0 hd4bb2b8_2
+    - aws-c-common 1.0.7 h7a3f0e1_1
+    - aws-c-compression 1.0.0 hd4bb2b8_2
+    - aws-c-http 1.2.0 hc307142_0
+    - aws-c-io 1.1.4 h55cd884_1
+    - aws-c-s3 1.5.3 h9da7668_0
+    - aws-c-sdkutils 1.0.1 hd4bb2b8_1
+    - aws-checksums 1.0.1 hd4bb2b8_2
+    - bzip2 1.0.8 h0ad9c76_10
+    - ca-certificates 2026.11.20 h4c7d964_0
+    - cairo 1.18.6 h26ed7c7_2
+    - double-conversion 3.4.0 h5461014_1
+    - eigen 5.0.1 h5112557_3
+    - expat 2.11.0 h5461014_0
+    - ffmpeg 9.1.0 lgpl_h02a2a8d_801
+    - font-ttf-dejavu-sans-mono 2.37 hab24e00_0
+    - font-ttf-inconsolata 3.000 h77eed37_0
+    - font-ttf-source-code-pro 2.038 h77eed37_0
+    - font-ttf-ubuntu 0.83 h77eed37_4
+    - fontconfig 2.18.4 hbf4c354_0
+    - fonts-conda-ecosystem 1 0
+    - fonts-conda-forge 1 hc364b38_1
+    - freetype 2.15.0 h57928b3_0
+    - fribidi 1.0.18 hfd05255_0
+    - gdk-pixbuf 2.44.8 haad7461_4
+    - glib 2.90.2 h1b50a59_0
+    - glib-tools 2.90.2 h56b7753_0
+    - graphite2 1.3.15 h5112557_1
+    - hdf5 2.2.0 nompi_hec071d5_103
+    - icu 79.1 h5112557_0
+    - imath 3.2.3 h1608b31_1
+    - khronos-opencl-icd-loader 2024.10.24 hfd05255_2
+    - krb5 1.22.3 h88049bf_1
+    - lame 4.0 h0c5f640_1
+    - lerc 4.3.0 hd936e49_0
+    - libabseil 20260817.0 cxx17_h45f70d9_2
+    - libaec 1.1.8 h78347af_1
+    - libavif 1.4.2 hf3353cb_7
+    - libavif16 1.4.2 h2664428_7
+    - libblas 3.9.0 16_h6c93730_netlib
+    - libbrotlicommon 1.2.1 hf02afa3_1
+    - libbrotlidec 1.2.1 h84f9c24_1
+    - libbrotlienc 1.2.1 he2a975b_1
+    - libcblas 3.9.0 16_hc41557d_netlib
+    - libcurl 8.23.0 hbbc124c_1
+    - libdav1d 1.5.5 h11686cb_0
+    - libdav1d7 1.5.5 h7a3f0e1_0
+    - libdeflate 1.27 h22eda64_0
+    - libexpat 2.11.0 h5461014_0
+    - libffi 3.7.0 h3d046cb_1
+    - libfreetype 2.15.0 h57928b3_0
+    - libfreetype6 2.15.0 h4182333_0
+    - libglib 2.90.2 h7c262e9_0
+    - libharfbuzz 15.2.0 h9acc90c_0
+    - libharfbuzz-devel 15.2.0 h9acc90c_0
+    - libhwloc 2.15.0 default_hae90fe0_1001
+    - libhwy 1.4.0 h2419aca_2
+    - libiconv 1.18 hc1393d2_3
+    - libintl 0.22.5 h5728263_4
+    - libintl-devel 0.22.5 h5728263_4
+    - libjpeg-turbo 3.2.1 hfd05255_0
+    - libjxl 0.13.0 h932607e_0
+    - liblapack 3.9.0 16_h018ca30_netlib
+    - liblapacke 3.9.0 16_h0d55cca_netlib
+    - liblzma 5.8.5 h6590445_0
+    - libogg 1.3.5 h2466b09_1
+    - libopenvino 2026.5.0 hdf07ebc_2
+    - libopenvino-auto-batch-plugin 2026.5.0 h6fbccaa_2
+    - libopenvino-auto-plugin 2026.5.0 h6fbccaa_2
+    - libopenvino-dev 2026.5.0 hafb5de7_2
+    - libopenvino-gguf-frontend 2026.5.0 h6fbccaa_2
+    - libopenvino-hetero-plugin 2026.5.0 ha2fdf86_2
+    - libopenvino-intel-cpu-plugin 2026.5.0 hdf07ebc_2
+    - libopenvino-intel-gpu-plugin 2026.5.0 hdf07ebc_2
+    - libopenvino-ir-frontend 2026.5.0 ha2fdf86_2
+    - libopenvino-onnx-frontend 2026.5.0 h9cecb99_2
+    - libopenvino-paddle-frontend 2026.5.0 h9cecb99_2
+    - libopenvino-pytorch-frontend 2026.5.0 h1dcbcda_2
+    - libopenvino-tensorflow-frontend 2026.5.0 ha2bd6c2_2
+    - libopenvino-tensorflow-lite-frontend 2026.5.0 h1dcbcda_2
+    - libopus 1.6.1 h6a83c73_1
+    - libpango 1.58.2 h02b4fad_3
+    - libpango-devel 1.58.2 h7637d1b_3
+    - libpng 1.6.59 hdc8cecf_0
+    - libprotobuf 7.35.1 h3f53d0f_4
+    - libpsl 0.23.1 h4dcadd6_2
+    - libpython 3.11.18 hfb4101e_0_cpython
+    - librsvg 2.62.4 h5506a08_0
+    - libsqlite 3.54.1 hf5d6505_101
+    - libssh2 1.11.1 h7d29b90_3
+    - libtiff 4.7.2 h6a3b6d3_4
+    - libusb 1.0.30 h6a83c73_1
+    - libvorbis 1.3.7 h5112557_2
+    - libvulkan-loader 1.4.363.0 h477610d_0
+    - libwebp 1.6.0 h4d5522a_2
+    - libwebp-base 1.6.0 h4d5522a_1
+    - libwinpthread 12.0.0.r688.g6b2176247.1 h57928b3_0
+    - libxml2 2.15.4 hf08daa0_2
+    - libxml2-16 2.15.4 hff74698_2
+    - libzlib 1.3.2 h6590445_4
+    - mpg123 1.33.7 ha58212f_1
+    - numpy 2.4.6 py311h65cb7f3_0
+    - opencl-headers 2025.06.13 h826ebb9_0
+    - openexr 3.5.5 h455ad1b_2
+    - openh264 2.7.0 h1eab103_0
+    - openjpeg 2.5.4 h90fa87c_2
+    - openjph 0.33.0 hf13a347_0
+    - openssl 3.6.5 hf411b9b_0
+    - packaging 26.4 pyhc364b38_0
+    - pango 1.58.2 h4350c2a_3
+    - pcre2 10.49 h8466c1e_0
+    - pixman 0.46.4 h5112557_3
+    - pugixml 1.15 h372dad0_0
+    - python 3.11.18 hb12b558_0_cpython
+    - python_abi 3.11 9_cp311
+    - qt6-main 6.11.3 pl5321hd7eaefa_4
+    - rav1e 0.8.1 h5012fac_2
+    - sdl2 2.32.56 h5112557_1
+    - sdl3 3.4.22 he7359fe_0
+    - snappy 1.3.1 hc23be69_2
+    - svt-av1 4.3.0 hac47afa_0
+    - tbb 2023.2.0 hdd624b6_0
+    - tbb-devel 2023.2.0 hdd624b6_0
+    - tcm 1.6.0 hdd624b6_0
+    - tk 8.6.13 h967ab96_4
+    - tzdata 2026e h5d301ff_0
+    - ucrt 10.0.26100.0 h57928b3_0
+    - vc 14.5 h17caf24_45
+    - vc14_runtime 14.52.37029 hfcedb63_45
+    - vcomp14 14.52.37029 h54d7a3b_45
+    - zlib 1.3.2 h6590445_4
+    - zstd 1.6.0 h49982e4_0
+  run:
+    - ffmpeg >=9.1.0,<10.0a0
+    - hdf5 >=2.2.0,<3.0a0
+    - imath >=3.2.3,<3.2.4.0a0
+    - libabseil =*=cxx17*
+    - libabseil >=20260817.0,<20260818.0a0
+    - libavif16 >=1.4.2,<2.0a0
+    - libcblas >=3.9.0,<4.0a0
+    - libexpat >=2.11.0,<3.0a0
+    - libfreetype >=2.15.0
+    - libfreetype6 >=2.15.0
+    - libharfbuzz >=15.2.0
+    - libjpeg-turbo >=3.2.1,<4.0a0
+    - libjxl >=0.13.0,<0.14.0a0
+    - liblapack >=3.9.0,<4.0a0
+    - liblapacke >=3.9.0,<4.0a0
+    - libopenvino >=2026.5.0,<2026.5.1.0a0
+    - libopenvino-auto-batch-plugin >=2026.5.0,<2026.5.1.0a0
+    - libopenvino-auto-plugin >=2026.5.0,<2026.5.1.0a0
+    - libopenvino-gguf-frontend >=2026.5.0,<2026.5.1.0a0
+    - libopenvino-hetero-plugin >=2026.5.0,<2026.5.1.0a0
+    - libopenvino-intel-cpu-plugin >=2026.5.0,<2026.5.1.0a0
+    - libopenvino-intel-gpu-plugin >=2026.5.0,<2026.5.1.0a0
+    - libopenvino-ir-frontend >=2026.5.0,<2026.5.1.0a0
+    - libopenvino-onnx-frontend >=2026.5.0,<2026.5.1.0a0
+    - libopenvino-paddle-frontend >=2026.5.0,<2026.5.1.0a0
+    - libopenvino-pytorch-frontend >=2026.5.0,<2026.5.1.0a0
+    - libopenvino-tensorflow-frontend >=2026.5.0,<2026.5.1.0a0
+    - libopenvino-tensorflow-lite-frontend >=2026.5.0,<2026.5.1.0a0
+    - libpng >=1.6.59,<1.7.0a0
+    - libprotobuf >=7.35.1,<7.35.2.0a0
+    - libtiff >=4.7.2,<4.8.0a0
+    - libwebp-base >=1.6.0,<2.0a0
+    - libzlib >=1.3.2,<2.0a0
+    - openexr >=3.5.5,<3.6.0a0
+    - openjpeg >=2.5.4,<3.0a0
+    - qt6-main >=6.11.3,<7.0a0
+    - ucrt >=10.0.20348.0
+    - vc >=14.3,<15
+    - vc14_runtime >=14.44.35211
+test:
+  requires:
+    - cmake
+    - liblapack * *openblas
+    - ninja
+    - vs_win-64 2022.*
+  files:
+    - CMakeLists.txt
+    - test.cpp
+  commands:
+    - echo Testing for presence of alphamat
+    - if not exist %PREFIX%\\Library\\bin\\opencv_alphamat510.dll exit 1
+    - echo Found                   alphamat
+    - echo Testing for presence of bgsegm
+    - if not exist %PREFIX%\\Library\\bin\\opencv_bgsegm510.dll exit 1
+    - echo Found                   bgsegm
+    - echo Testing for presence of calib
+    - if not exist %PREFIX%\\Library\\bin\\opencv_calib510.dll exit 1
+    - echo Found                   calib
+    - echo Testing for presence of ccalib
+    - if not exist %PREFIX%\\Library\\bin\\opencv_ccalib510.dll exit 1
+    - echo Found                   ccalib
+    - echo Testing for presence of core
+    - if not exist %PREFIX%\\Library\\bin\\opencv_core510.dll exit 1
+    - echo Found                   core
+    - echo Testing for presence of datasets
+    - if not exist %PREFIX%\\Library\\bin\\opencv_datasets510.dll exit 1
+    - echo Found                   datasets
+    - echo Testing for presence of dnn
+    - if not exist %PREFIX%\\Library\\bin\\opencv_dnn510.dll exit 1
+    - echo Found                   dnn
+    - echo Testing for presence of dnn_objdetect
+    - if not exist %PREFIX%\\Library\\bin\\opencv_dnn_objdetect510.dll exit 1
+    - echo Found                   dnn_objdetect
+    - echo Testing for presence of dnn_superres
+    - if not exist %PREFIX%\\Library\\bin\\opencv_dnn_superres510.dll exit 1
+    - echo Found                   dnn_superres
+    - echo Testing for presence of dpm
+    - if not exist %PREFIX%\\Library\\bin\\opencv_dpm510.dll exit 1
+    - echo Found                   dpm
+    - echo Testing for presence of face
+    - if not exist %PREFIX%\\Library\\bin\\opencv_face510.dll exit 1
+    - echo Found                   face
+    - echo Testing for presence of features
+    - if not exist %PREFIX%\\Library\\bin\\opencv_features510.dll exit 1
+    - echo Found                   features
+    - echo Testing for presence of flann
+    - if not exist %PREFIX%\\Library\\bin\\opencv_flann510.dll exit 1
+    - echo Found                   flann
+    - echo Testing for presence of freetype
+    - if not exist %PREFIX%\\Library\\bin\\opencv_freetype510.dll exit 1
+    - echo Found                   freetype
+    - echo Testing for presence of fuzzy
+    - if not exist %PREFIX%\\Library\\bin\\opencv_fuzzy510.dll exit 1
+    - echo Found                   fuzzy
+    - echo Testing for presence of gapi
+    - if not exist %PREFIX%\\Library\\bin\\opencv_gapi510.dll exit 1
+    - echo Found                   gapi
+    - echo Testing for presence of geometry
+    - if not exist %PREFIX%\\Library\\bin\\opencv_geometry510.dll exit 1
+    - echo Found                   geometry
+    - echo Testing for presence of hfs
+    - if not exist %PREFIX%\\Library\\bin\\opencv_hfs510.dll exit 1
+    - echo Found                   hfs
+    - echo Testing for presence of highgui
+    - if not exist %PREFIX%\\Library\\bin\\opencv_highgui510.dll exit 1
+    - echo Found                   highgui
+    - echo Testing for presence of img_hash
+    - if not exist %PREFIX%\\Library\\bin\\opencv_img_hash510.dll exit 1
+    - echo Found                   img_hash
+    - echo Testing for presence of imgcodecs
+    - if not exist %PREFIX%\\Library\\bin\\opencv_imgcodecs510.dll exit 1
+    - echo Found                   imgcodecs
+    - echo Testing for presence of imgproc
+    - if not exist %PREFIX%\\Library\\bin\\opencv_imgproc510.dll exit 1
+    - echo Found                   imgproc
+    - echo Testing for presence of intensity_transform
+    - if not exist %PREFIX%\\Library\\bin\\opencv_intensity_transform510.dll exit
+      1
+    - echo Found                   intensity_transform
+    - echo Testing for presence of line_descriptor
+    - if not exist %PREFIX%\\Library\\bin\\opencv_line_descriptor510.dll exit 1
+    - echo Found                   line_descriptor
+    - echo Testing for presence of ml
+    - if not exist %PREFIX%\\Library\\bin\\opencv_ml510.dll exit 1
+    - echo Found                   ml
+    - echo Testing for presence of objdetect
+    - if not exist %PREFIX%\\Library\\bin\\opencv_objdetect510.dll exit 1
+    - echo Found                   objdetect
+    - echo Testing for presence of optflow
+    - if not exist %PREFIX%\\Library\\bin\\opencv_optflow510.dll exit 1
+    - echo Found                   optflow
+    - echo Testing for presence of phase_unwrapping
+    - if not exist %PREFIX%\\Library\\bin\\opencv_phase_unwrapping510.dll exit 1
+    - echo Found                   phase_unwrapping
+    - echo Testing for presence of photo
+    - if not exist %PREFIX%\\Library\\bin\\opencv_photo510.dll exit 1
+    - echo Found                   photo
+    - echo Testing for presence of plot
+    - if not exist %PREFIX%\\Library\\bin\\opencv_plot510.dll exit 1
+    - echo Found                   plot
+    - echo Testing for presence of ptcloud
+    - if not exist %PREFIX%\\Library\\bin\\opencv_ptcloud510.dll exit 1
+    - echo Found                   ptcloud
+    - echo Testing for presence of quality
+    - if not exist %PREFIX%\\Library\\bin\\opencv_quality510.dll exit 1
+    - echo Found                   quality
+    - echo Testing for presence of rapid
+    - if not exist %PREFIX%\\Library\\bin\\opencv_rapid510.dll exit 1
+    - echo Found                   rapid
+    - echo Testing for presence of reg
+    - if not exist %PREFIX%\\Library\\bin\\opencv_reg510.dll exit 1
+    - echo Found                   reg
+    - echo Testing for presence of rgbd
+    - if not exist %PREFIX%\\Library\\bin\\opencv_rgbd510.dll exit 1
+    - echo Found                   rgbd
+    - echo Testing for presence of saliency
+    - if not exist %PREFIX%\\Library\\bin\\opencv_saliency510.dll exit 1
+    - echo Found                   saliency
+    - echo Testing for presence of shape
+    - if not exist %PREFIX%\\Library\\bin\\opencv_shape510.dll exit 1
+    - echo Found                   shape
+    - echo Testing for presence of signal
+    - if not exist %PREFIX%\\Library\\bin\\opencv_signal510.dll exit 1
+    - echo Found                   signal
+    - echo Testing for presence of stereo
+    - if not exist %PREFIX%\\Library\\bin\\opencv_stereo510.dll exit 1
+    - echo Found                   stereo
+    - echo Testing for presence of stitching
+    - if not exist %PREFIX%\\Library\\bin\\opencv_stitching510.dll exit 1
+    - echo Found                   stitching
+    - echo Testing for presence of structured_light
+    - if not exist %PREFIX%\\Library\\bin\\opencv_structured_light510.dll exit 1
+    - echo Found                   structured_light
+    - echo Testing for presence of superres
+    - if not exist %PREFIX%\\Library\\bin\\opencv_superres510.dll exit 1
+    - echo Found                   superres
+    - echo Testing for presence of surface_matching
+    - if not exist %PREFIX%\\Library\\bin\\opencv_surface_matching510.dll exit 1
+    - echo Found                   surface_matching
+    - echo Testing for presence of text
+    - if not exist %PREFIX%\\Library\\bin\\opencv_text510.dll exit 1
+    - echo Found                   text
+    - echo Testing for presence of tracking
+    - if not exist %PREFIX%\\Library\\bin\\opencv_tracking510.dll exit 1
+    - echo Found                   tracking
+    - echo Testing for presence of video
+    - if not exist %PREFIX%\\Library\\bin\\opencv_video510.dll exit 1
+    - echo Found                   video
+    - echo Testing for presence of videoio
+    - if not exist %PREFIX%\\Library\\bin\\opencv_videoio510.dll exit 1
+    - echo Found                   videoio
+    - echo Testing for presence of videostab
+    - if not exist %PREFIX%\\Library\\bin\\opencv_videostab510.dll exit 1
+    - echo Found                   videostab
+    - echo Testing for presence of wechat_qrcode
+    - if not exist %PREFIX%\\Library\\bin\\opencv_wechat_qrcode510.dll exit 1
+    - echo Found                   wechat_qrcode
+    - echo Testing for presence of xfeatures2d
+    - if not exist %PREFIX%\\Library\\bin\\opencv_xfeatures2d510.dll exit 1
+    - echo Found                   xfeatures2d
+    - echo Testing for presence of ximgproc
+    - if not exist %PREFIX%\\Library\\bin\\opencv_ximgproc510.dll exit 1
+    - echo Found                   ximgproc
+    - echo Testing for presence of xobjdetect
+    - if not exist %PREFIX%\\Library\\bin\\opencv_xobjdetect510.dll exit 1
+    - echo Found                   xobjdetect
+    - echo Testing for presence of xphoto
+    - if not exist %PREFIX%\\Library\\bin\\opencv_xphoto510.dll exit 1
+    - echo Found                   xphoto
+    - echo Testing for presence of xstereo
+    - if not exist %PREFIX%\\Library\\bin\\opencv_xstereo510.dll exit 1
+    - echo Found                   xstereo
+    - mkdir -p cmake_build_test && pushd cmake_build_test
+    - cmake -G "Ninja" ..
+    - cmake --build . --config Release
+    - popd
+about:
+  home: https://opencv.org/
+  license: Apache-2.0
+  license_family: Apache
+  license_file: LICENSE
+  summary: Computer vision and machine learning software library.
+  dev_url: https://github.com/opencv/opencv
+  doc_url: https://docs.opencv.org/5.x/
+extra:
+  recipe-maintainers:
+    - h-vetinari
+    - hajapy
+    - hmaarrfk
+    - ilya-lavrenov
+    - jakirkham
+    - msarahan
+    - ocefpaf
+    - patricksnape
+    - xhochy
+    - zym1010
+  final: true
+  copy_test_source_files: true
+  flow_run_id: github_47538943088
+  remote_url: https://github.com/conda-forge/opencv-feedstock
+  sha: 8a8cd375476bb1dc8bcd47fcc97ce80c75fdaed2

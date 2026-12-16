@@ -1,0 +1,159 @@
+# This file created by conda-build 26.3.0
+# meta.yaml template originally from:
+# D:\a\1\s\recipe, last modified Thu Apr 23 06:13:02 2026
+# ------------------------------------------------
+
+package:
+  name: dcmtk
+  version: 3.7.0
+source:
+  url: https://dicom.offis.de/download/dcmtk/dcmtk370/dcmtk-3.7.0.tar.gz
+  sha256: f103df876040a4f904f01d2464f7868b4feb659d8cd3f46a5f1f61aa440be415
+  patches:
+    - patches/0001-link-to-TIFF-tiff-directly.patch
+build:
+  number: '0'
+  run_exports:
+    - dcmtk >=3.7.0,<3.8.0a0
+  string: hd727a0f_0
+requirements:
+  build:
+    - bzip2 1.0.8 h0ad9c76_9
+    - ca-certificates 2026.4.22 h4c7d964_0
+    - cmake 4.3.2 hdcbee5b_0
+    - krb5 1.22.2 h0ea6238_0
+    - libcurl 8.19.0 h8206538_0
+    - libexpat 2.7.5 hac47afa_0
+    - liblzma 5.8.3 hfd05255_0
+    - libssh2 1.11.1 h9aa295b_0
+    - libuv 1.51.0 hfd05255_1
+    - libzlib 1.3.2 hfd05255_2
+    - ninja 1.13.2 h477610d_0
+    - openssl 3.6.2 hf411b9b_0
+    - ucrt 10.0.26100.0 h57928b3_0
+    - vc 14.3 h41ae7f8_34
+    - vc14_runtime 14.44.35208 h818238b_34
+    - vcomp14 14.44.35208 h818238b_34
+    - vs2022_win-64 19.44.35207 ha74f236_34
+    - vs_win-64 2022.14 ha74f236_34
+    - vswhere 3.1.7 h40126e0_1
+    - zstd 1.5.7 h534d264_6
+  host:
+    - ca-certificates 2026.4.22 h4c7d964_0
+    - icu 78.3 h637d24d_0
+    - lerc 4.1.0 hd936e49_0
+    - libdeflate 1.25 h51727cc_0
+    - libiconv 1.18 hc1393d2_2
+    - libjpeg-turbo 3.1.4.1 hfd05255_0
+    - liblzma 5.8.3 hfd05255_0
+    - libpng 1.6.58 h7351971_0
+    - libtiff 4.7.1 h8f73337_1
+    - libxml2 2.14.6 h779ef1b_3
+    - libxml2-16 2.14.6 h3cfd58e_3
+    - libxml2-devel 2.14.6 h779ef1b_3
+    - libzlib 1.3.2 hfd05255_2
+    - openssl 3.5.6 hf411b9b_0
+    - ucrt 10.0.26100.0 h57928b3_0
+    - vc 14.3 h41ae7f8_34
+    - vc14_runtime 14.44.35208 h818238b_34
+    - vcomp14 14.44.35208 h818238b_34
+    - zlib 1.3.2 hfd05255_2
+    - zstd 1.5.7 h534d264_6
+  run:
+    - libpng >=1.6.58,<1.7.0a0
+    - libtiff >=4.7.1,<4.8.0a0
+    - libxml2
+    - libxml2-16 >=2.14.6
+    - libzlib >=1.3.2,<2.0a0
+    - openssl >=3.5.6,<4.0a0
+    - ucrt >=10.0.20348.0
+    - vc >=14.3,<15
+    - vc14_runtime >=14.44.35208
+test:
+  commands:
+    - dcmdump --help
+    - if not exist %LIBRARY_INC%\\dcmtk\\ofstd\\ofstd.h exit 1
+    - if not exist %LIBRARY_BIN%\\ofstd.dll exit 1
+    - if not exist %LIBRARY_LIB%\\ofstd.lib exit 1
+    - if not exist %LIBRARY_BIN%\\oflog.dll exit 1
+    - if not exist %LIBRARY_LIB%\\oflog.lib exit 1
+    - if not exist %LIBRARY_BIN%\\dcmdata.dll exit 1
+    - if not exist %LIBRARY_LIB%\\dcmdata.lib exit 1
+    - if not exist %LIBRARY_BIN%\\i2d.dll exit 1
+    - if not exist %LIBRARY_LIB%\\i2d.lib exit 1
+    - if not exist %LIBRARY_BIN%\\dcmimgle.dll exit 1
+    - if not exist %LIBRARY_LIB%\\dcmimgle.lib exit 1
+    - if not exist %LIBRARY_BIN%\\dcmimage.dll exit 1
+    - if not exist %LIBRARY_LIB%\\dcmimage.lib exit 1
+    - if not exist %LIBRARY_BIN%\\ijg8.dll exit 1
+    - if not exist %LIBRARY_LIB%\\ijg8.lib exit 1
+    - if not exist %LIBRARY_BIN%\\ijg12.dll exit 1
+    - if not exist %LIBRARY_LIB%\\ijg12.lib exit 1
+    - if not exist %LIBRARY_BIN%\\ijg16.dll exit 1
+    - if not exist %LIBRARY_LIB%\\ijg16.lib exit 1
+    - if not exist %LIBRARY_BIN%\\dcmjpeg.dll exit 1
+    - if not exist %LIBRARY_LIB%\\dcmjpeg.lib exit 1
+    - if not exist %LIBRARY_BIN%\\dcmtkcharls.dll exit 1
+    - if not exist %LIBRARY_LIB%\\dcmtkcharls.lib exit 1
+    - if not exist %LIBRARY_BIN%\\dcmjpls.dll exit 1
+    - if not exist %LIBRARY_LIB%\\dcmjpls.lib exit 1
+    - if not exist %LIBRARY_BIN%\\dcmnet.dll exit 1
+    - if not exist %LIBRARY_LIB%\\dcmnet.lib exit 1
+    - if not exist %LIBRARY_BIN%\\dcmtls.dll exit 1
+    - if not exist %LIBRARY_LIB%\\dcmtls.lib exit 1
+    - if not exist %LIBRARY_BIN%\\dcmsr.dll exit 1
+    - if not exist %LIBRARY_LIB%\\dcmsr.lib exit 1
+    - if not exist %LIBRARY_BIN%\\cmr.dll exit 1
+    - if not exist %LIBRARY_LIB%\\cmr.lib exit 1
+    - if not exist %LIBRARY_BIN%\\dcmdsig.dll exit 1
+    - if not exist %LIBRARY_LIB%\\dcmdsig.lib exit 1
+    - if not exist %LIBRARY_BIN%\\dcmwlm.dll exit 1
+    - if not exist %LIBRARY_LIB%\\dcmwlm.lib exit 1
+    - if not exist %LIBRARY_BIN%\\dcmqrdb.dll exit 1
+    - if not exist %LIBRARY_LIB%\\dcmqrdb.lib exit 1
+    - if not exist %LIBRARY_BIN%\\dcmpstat.dll exit 1
+    - if not exist %LIBRARY_LIB%\\dcmpstat.lib exit 1
+    - if not exist %LIBRARY_BIN%\\dcmrt.dll exit 1
+    - if not exist %LIBRARY_LIB%\\dcmrt.lib exit 1
+    - if not exist %LIBRARY_BIN%\\dcmiod.dll exit 1
+    - if not exist %LIBRARY_LIB%\\dcmiod.lib exit 1
+    - if not exist %LIBRARY_BIN%\\dcmfg.dll exit 1
+    - if not exist %LIBRARY_LIB%\\dcmfg.lib exit 1
+    - if not exist %LIBRARY_BIN%\\dcmseg.dll exit 1
+    - if not exist %LIBRARY_LIB%\\dcmseg.lib exit 1
+    - if not exist %LIBRARY_BIN%\\dcmtract.dll exit 1
+    - if not exist %LIBRARY_LIB%\\dcmtract.lib exit 1
+    - if not exist %LIBRARY_BIN%\\dcmpmap.dll exit 1
+    - if not exist %LIBRARY_LIB%\\dcmpmap.lib exit 1
+    - if not exist %LIBRARY_BIN%\\dcmect.dll exit 1
+    - if not exist %LIBRARY_LIB%\\dcmect.lib exit 1
+    - if not exist %LIBRARY_LIB%\\pkgconfig\\dcmtk.pc exit 1
+    - if not exist %LIBRARY_PREFIX%\\cmake\\DCMTKConfig.cmake exit 1
+about:
+  home: http://dicom.offis.de
+  summary: OFFIS DICOM toolkit
+  description: 'DCMTK is a collection of libraries and applications implementing large
+
+    parts the DICOM standard. It includes software for examining, constructing
+
+    and converting DICOM image files, handling offline media, sending and
+
+    receiving images over a network connection, as well as demonstrative image
+
+    storage and worklist servers. DCMTK is is written in a mixture of ANSI C
+
+    and C++.
+
+    '
+  license: BSD-3-Clause
+  license_file: COPYRIGHT
+  dev_url: https://git.dcmtk.org/
+extra:
+  recipe-maintainers:
+    - lamyj
+    - martin-g
+  final: true
+  copy_test_source_files: true
+  flow_run_id: azure_20260423.2.1
+  remote_url: https://github.com/conda-forge/dcmtk-feedstock
+  sha: 31f6e7b6cef4884abf3d1592fbd4e8fb7169dda5

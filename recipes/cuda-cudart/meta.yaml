@@ -1,0 +1,58 @@
+# This file created by conda-build 25.5.0
+# ------------------------------------------------
+
+package:
+  name: cuda-cudart
+  version: 12.9.79
+source:
+  url: https://developer.download.nvidia.com/compute/cuda/redist/cuda_cudart/windows-x86_64/cuda_cudart-windows-x86_64-12.9.79-archive.zip
+  sha256: 179e9c43b0735ffe67207b3da556eb5a0c50f3047961882b7657d3b822d34ef8
+build:
+  binary_relocation: false
+  missing_dso_whitelist:
+    - '*/api-ms-win-core-libraryloader-*.dll'
+    - '*/api-ms-win-security-systemfunctions-*.dll'
+  number: 0
+  string: he0c23c2_0
+requirements:
+  build:
+    - vs2019_win-64 19.29.30139 h7dcff83_26
+    - vs_win-64 2019.11 h7dcff83_26
+    - vswhere 3.1.7 h40126e0_1
+  host:
+    - cuda-cudart_win-64 12.9.79 he0c23c2_0
+    - cuda-version 12.9 h4f385c5_3
+    - ucrt 10.0.22621.0 h57928b3_1
+    - vc 14.3 h2b53caa_26
+    - vc14_runtime 14.42.34438 hfd919c2_26
+  run:
+    - cuda-cudart_win-64 12.9.79 he0c23c2_0
+    - cuda-version >=12.9,<12.10.0a0
+    - ucrt >=10.0.20348.0
+    - vc >=14.2,<15
+    - vc14_runtime >=14.29.30139
+test:
+  requires: null
+  files:
+    - test-rpath.sh
+  commands:
+    - if not exist %LIBRARY_BIN%\cudart64_12.dll exit 1
+about:
+  home: https://developer.nvidia.com/cuda-toolkit
+  license_file: LICENSE
+  license: LicenseRef-NVIDIA-End-User-License-Agreement
+  license_url: https://docs.nvidia.com/cuda/eula/index.html
+  summary: CUDA Runtime Native Libraries
+  description: 'CUDA Runtime Native Libraries
+
+    '
+  doc_url: https://docs.nvidia.com/cuda/index.html
+extra:
+  feedstock-name: cuda-cudart
+  recipe-maintainers:
+    - conda-forge/cuda
+  final: true
+  copy_test_source_files: true
+  flow_run_id: azure_20250606.3.1
+  remote_url: https://github.com/conda-forge/cuda-cudart-feedstock
+  sha: de16025c38095bf73bec6930a0d73cf8cd17abbb

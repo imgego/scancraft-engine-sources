@@ -1,0 +1,144 @@
+# This file created by conda-build 26.9.1
+# ------------------------------------------------
+
+package:
+  name: libprotobuf
+  version: 7.35.1
+source:
+  - url: https://github.com/protocolbuffers/protobuf/archive/refs/tags/v35.1.tar.gz
+    sha256: 22775f9376938295efa2d59a59bde4cd075a42df5a9b4d27aa9b99fa6a413bd2
+    patches:
+      - patches/0001-set-static-lib-extension-on-windows.patch
+      - patches/0002-always-look-for-shared-abseil-builds.patch
+      - patches/0003-do-not-install-vendored-gmock.patch
+      - patches/0004-disable-MapImplTest.RandomOrdering-due-to-flakiness.patch
+      - patches/0005-export-symbols-needed-by-grpc.patch
+      - patches/0006-do-not-add-LIB_PREFIX-to-utf8_-range-validity-on-win.patch
+      - patches/0007-Workaround-nvcc-bug-in-message_lite.h.patch
+      - patches/0008-Ensure-exact-same-retain-attributes-for-UPB-link-tim.patch
+      - patches/0009-Revert-Breaking-change-make-generator-headers-privat.patch
+build:
+  run_exports:
+    - libprotobuf >=7.35.1,<7.35.2.0a0
+  ignore_run_exports_from:
+    - gtest
+    - jsoncpp
+  number: 4
+  string: h3f53d0f_4
+requirements:
+  build:
+    - bzip2 1.0.8 h0ad9c76_10
+    - ca-certificates 2026.10.23 h4c7d964_0
+    - cmake 4.4.4 hde52c71_0
+    - icu 78.3 h5112557_2
+    - krb5 1.22.2 h719d79b_2
+    - libcurl 8.23.0 hdb0ef4a_0
+    - libexpat 2.9.0 hac47afa_0
+    - liblzma 5.8.3 hfd05255_1
+    - libpsl 0.23.1 h9b16d47_1
+    - libssh2 1.11.1 h734d217_1
+    - libuv 1.52.1 h6a83c73_1
+    - libzlib 1.3.2 hfd05255_3
+    - ninja 1.13.2 h477610d_1
+    - openssl 3.6.5 hf411b9b_0
+    - ucrt 10.0.26100.0 h57928b3_0
+    - vc 14.5 ha367084_41
+    - vc14_runtime 14.51.36247 habf1de7_41
+    - vcomp14 14.51.36247 habf1de7_41
+    - vs2022_win-64 19.44.35207 ha74f236_41
+    - vs_win-64 2022.14 ha74f236_41
+    - vswhere 3.1.7 h40126e0_1
+    - zstd 1.5.7 h534d264_7
+  host:
+    - gtest 1.18.0 h477610d_1
+    - jsoncpp 1.9.8 h477610d_2
+    - libabseil 20260817.0 cxx17_h45f70d9_2
+    - libabseil-tests 20260817.0 cxx17_h45f70d9_2
+    - libzlib 1.3.2 hfd05255_3
+    - ucrt 10.0.26100.0 h57928b3_0
+    - vc 14.5 ha367084_41
+    - vc14_runtime 14.51.36247 habf1de7_41
+    - vcomp14 14.51.36247 habf1de7_41
+    - zlib 1.3.2 hfd05255_3
+  run:
+    - libabseil =*=cxx17*
+    - libabseil >=20260817.0,<20260818.0a0
+    - libzlib >=1.3.2,<2.0a0
+    - ucrt >=10.0.20348.0
+    - vc >=14.3,<15
+    - vc14_runtime >=14.44.35208
+test:
+  requires:
+    - cmake
+    - m2-grep
+    - ninja
+    - pkg-config
+    - vs2022_win-64
+  files:
+    - cmake_test/
+  commands:
+    - if not exist %LIBRARY_BIN%\libprotoc.dll exit 1
+    - if not exist %LIBRARY_LIB%\libprotoc.lib exit 1
+    - if exist %LIBRARY_LIB%\libprotoc-static.lib exit 1
+    - if not exist %LIBRARY_BIN%\libprotobuf.dll exit 1
+    - if not exist %LIBRARY_LIB%\libprotobuf.lib exit 1
+    - if exist %LIBRARY_LIB%\libprotobuf-static.lib exit 1
+    - if not exist %LIBRARY_BIN%\libprotobuf-lite.dll exit 1
+    - if not exist %LIBRARY_LIB%\libprotobuf-lite.lib exit 1
+    - if exist %LIBRARY_LIB%\libprotobuf-lite-static.lib exit 1
+    - if not exist %LIBRARY_BIN%\utf8_range.dll exit 1
+    - if not exist %LIBRARY_LIB%\utf8_range.lib exit 1
+    - if exist %LIBRARY_LIB%\utf8_range-static.lib exit 1
+    - if not exist %LIBRARY_BIN%\utf8_validity.dll exit 1
+    - if not exist %LIBRARY_LIB%\utf8_validity.lib exit 1
+    - if exist %LIBRARY_LIB%\utf8_validity-static.lib exit 1
+    - if not exist %LIBRARY_INC%\upb exit 1
+    - if not exist %LIBRARY_LIB%\libupb.lib exit 1
+    - if not exist %LIBRARY_INC%\upb\wire\internal\reader.h exit 1
+    - dumpbin -symbols %LIBRARY_LIB%\libupb.lib | grep -E "SECT.*External.*upb_Arena_Free"
+    - dumpbin -symbols %LIBRARY_LIB%\libupb.lib | grep -E "SECT.*External.*upb_Arena_Init"
+    - dumpbin -symbols %LIBRARY_LIB%\libupb.lib | grep -E "SECT.*External.*upb_Decode"
+    - dumpbin -symbols %LIBRARY_LIB%\libupb.lib | grep -E "SECT.*External.*upb_Encode"
+    - dumpbin -symbols %LIBRARY_LIB%\libupb.lib | grep -E "SECT.*External.*upb_alloc_global"
+    - dumpbin -symbols %LIBRARY_LIB%\libupb.lib | grep -E "SECT.*External.*_upb_Arena_SlowMalloc_dont_copy_me__upb_internal_use_only"
+    - if not exist %LIBRARY_LIB%\cmake\protobuf\protobuf-config.cmake exit 1
+    - pkg-config --print-errors --exact-version "35.1.0" protobuf
+    - pkg-config --print-errors --exact-version "35.1.0" protobuf-lite
+    - protoc --help
+    - cd cmake_test
+    - cmake -GNinja %CMAKE_ARGS% .
+    - cmake --build .
+about:
+  home: https://developers.google.com/protocol-buffers/
+  license: BSD-3-Clause
+  license_family: BSD
+  license_file: LICENSE
+  summary: Protocol Buffers - Google's data interchange format. C++ Libraries and
+    protoc, the protobuf compiler.
+  description: 'Protocol buffers are Google''s language-neutral,
+
+    platform-neutral, extensible mechanism for serializing structured data-
+
+    think XML, but smaller, faster, and simpler.
+
+    '
+  dev_url: https://github.com/protocolbuffers/protobuf
+  doc_url: https://developers.google.com/protocol-buffers/
+  doc_source_url: https://github.com/protocolbuffers/protobuf/releases
+extra:
+  recipe-maintainers:
+    - JohanMabille
+    - dopplershift
+    - h-vetinari
+    - hajapy
+    - jakirkham
+    - jjerphan
+    - ocefpaf
+    - wesm
+    - xhochy
+  feedstock-name: libprotobuf
+  final: true
+  copy_test_source_files: true
+  flow_run_id: github_40445294283
+  remote_url: https://github.com/conda-forge/libprotobuf-feedstock
+  sha: abb1232c799de2e6ced82db0dead5c9976b424b1

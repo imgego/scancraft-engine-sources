@@ -1,0 +1,56 @@
+# This file created by conda-build 25.9.0
+# ------------------------------------------------
+
+package:
+  name: libnvjitlink
+  version: 12.9.86
+source:
+  url: https://developer.download.nvidia.com/compute/cuda/redist/libnvjitlink/windows-x86_64/libnvjitlink-windows-x86_64-12.9.86-archive.zip
+  sha256: ee7175da9628d47ccc92dce6d28d57ca77633e79079a2aee90e2a645edcd1384
+build:
+  number: '2'
+  binary_relocation: false
+  noarch: false
+  noarch_python: false
+  python_version_independent: false
+  string: hac47afa_2
+requirements:
+  build:
+    - vs2022_win-64 19.44.35207 ha74f236_32
+    - vs_win-64 2022.14 ha74f236_32
+    - vswhere 3.1.7 h40126e0_1
+  host:
+    - cuda-version 12.9 h4f385c5_3
+    - ucrt 10.0.26100.0 h57928b3_0
+    - vc 14.3 h2b53caa_32
+    - vc14_runtime 14.44.35208 h818238b_32
+    - vcomp14 14.44.35208 h818238b_32
+  run:
+    - cuda-version >=12,<12.10.0a0
+    - ucrt >=10.0.20348.0
+    - vc >=14.3,<15
+    - vc14_runtime >=14.44.35208
+test:
+  requires: null
+  files:
+    - test-rpath.sh
+  commands:
+    - if not exist %LIBRARY_BIN%\nvJitLink*.dll exit 1
+about:
+  home: https://developer.nvidia.com/cuda-toolkit
+  license_file: LICENSE
+  license: LicenseRef-NVIDIA-End-User-License-Agreement
+  license_url: https://docs.nvidia.com/cuda/eula/index.html
+  summary: CUDA nvJitLink library
+  description: 'nvJitLink - Just-in-Time Link Time Optimization (JIT LTO)
+
+    '
+  doc_url: https://docs.nvidia.com/cuda/nvjitlink/
+extra:
+  recipe-maintainers:
+    - conda-forge/cuda
+  final: true
+  copy_test_source_files: true
+  flow_run_id: azure_20251017.1.1
+  remote_url: https://github.com/conda-forge/libnvjitlink-feedstock
+  sha: cd001d641d993cd91032f6e4f6ab1badef40d3e0

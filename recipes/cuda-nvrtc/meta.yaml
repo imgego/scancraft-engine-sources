@@ -1,0 +1,57 @@
+# This file created by conda-build 25.9.0
+# ------------------------------------------------
+
+package:
+  name: cuda-nvrtc
+  version: 12.9.86
+source:
+  url: https://developer.download.nvidia.com/compute/cuda/redist/cuda_nvrtc/windows-x86_64/cuda_nvrtc-windows-x86_64-12.9.86-archive.zip
+  sha256: 1aa0644fa53c8ca34cdc73db17bcc73530557bdd3f582c7bfdbd7916c8b48f65
+build:
+  number: '1'
+  binary_relocation: false
+  noarch: false
+  noarch_python: false
+  python_version_independent: false
+  string: hac47afa_1
+requirements:
+  build:
+    - vs2022_win-64 19.44.35207 ha74f236_32
+    - vs_win-64 2022.14 ha74f236_32
+    - vswhere 3.1.7 h40126e0_1
+  host:
+    - cuda-version 12.9 h4f385c5_3
+    - ucrt 10.0.26100.0 h57928b3_0
+    - vc 14.3 h2b53caa_32
+    - vc14_runtime 14.44.35208 h818238b_32
+    - vcomp14 14.44.35208 h818238b_32
+  run:
+    - cuda-version >=12.9,<12.10.0a0
+    - ucrt >=10.0.20348.0
+    - vc >=14.3,<15
+    - vc14_runtime >=14.44.35208
+test:
+  requires: null
+  files:
+    - test-rpath.sh
+  commands:
+    - if not exist %LIBRARY_BIN%\nvrtc64_*.dll exit 1
+    - if not exist %LIBRARY_BIN%\nvrtc-builtins64_*.dll exit 1
+about:
+  home: https://developer.nvidia.com/cuda-toolkit
+  license_file: LICENSE
+  license: LicenseRef-NVIDIA-End-User-License-Agreement
+  license_url: https://docs.nvidia.com/cuda/eula/index.html
+  summary: NVRTC native runtime libraries
+  description: 'NVRTC native runtime libraries
+
+    '
+  doc_url: https://docs.nvidia.com/cuda/nvrtc/
+extra:
+  recipe-maintainers:
+    - conda-forge/cuda
+  final: true
+  copy_test_source_files: true
+  flow_run_id: azure_20251017.1.1
+  remote_url: https://github.com/conda-forge/cuda-nvrtc-feedstock
+  sha: 78500ad011c7d8b3211498f7fb73b3958c7bfe47

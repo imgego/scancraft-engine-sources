@@ -1,0 +1,71 @@
+# This file created by conda-build 26.9.1
+# ------------------------------------------------
+
+package:
+  name: liblapack
+  version: 3.11.0
+source:
+  - url: https://github.com/Reference-LAPACK/lapack/archive/v3.11.0.tar.gz
+    sha256: 4b9ba79bfd4921ca820e83979db76ab3363155709444a787979e81c22285ffa9
+    patches:
+      - patches/0001-Test-BLAS-and-LAPACKE-in-addition-to-LAPACK.patch
+      - patches/0002-read-pipe-as-binary.patch
+      - patches/0003-add-DLL-import-export-machinery-for-RowMajorStrg.patch
+      - patches/0004-fixed-bug-in-array-bounds-in-complex-syl01-test.patch
+      - patches/0005-Use-dynamic-allocation-in-SYL01-tests.patch
+  - url: https://github.com/isuruf/vecLibFort/archive/99af8640e98c829b41c3235e3706760cd5696fe4.tar.gz
+    sha256: 80de7c6e83d1d84d016b4cb299f2c15f5a82b9d36865dd5c16bf221fe9a303ad
+    folder: vecLibFort
+build:
+  string: 12_hf9ab0e9_mkl
+  run_exports:
+    - liblapack >=3.11.0,<3.12.0a0
+  track_features: null
+  number: 12
+requirements:
+  host:
+    - icu 78.3 h5112557_2
+    - libblas 3.11.0 12_h8455456_mkl
+    - libhwloc 2.15.0 default_hae90fe0_1001
+    - libiconv 1.18 hc1393d2_3
+    - liblzma 5.8.3 hfd05255_1
+    - libwinpthread 12.0.0.r688.g6b2176247.1 h57928b3_0
+    - libxml2 2.15.4 he095d88_1
+    - libxml2-16 2.15.4 h3cfd58e_1
+    - libzlib 1.3.2 hfd05255_3
+    - llvm-openmp 23.1.4 h49e36cd_0
+    - mkl 2026.1.0 hac47afa_235
+    - tbb 2023.1.0 h272cf33_2
+    - ucrt 10.0.26100.0 h57928b3_0
+    - vc 14.5 ha367084_42
+    - vc14_runtime 14.51.36247 habf1de7_42
+    - vcomp14 14.51.36247 habf1de7_42
+  run:
+    - libblas 3.11.0 12_h8455456_mkl
+  run_constrained:
+    - blas 2.312   mkl
+    - libcblas   3.11.0   12*_mkl
+    - liblapacke 3.11.0   12*_mkl
+test:
+  commands:
+    - if not exist %LIBRARY_BIN%/liblapack.dll exit 1
+about:
+  home: https://github.com/conda-forge/blas-feedstock
+  license: BSD-3-Clause
+  license_file:
+    - LICENSE.txt
+  summary: Metapackage to select the BLAS variant. Use conda's pinning mechanism in
+    your environment to control which variant you want.
+extra:
+  recipe-maintainers:
+    - h-vetinari
+    - isuruf
+    - jakirkham
+    - ocefpaf
+    - pelson
+  feedstock-name: blas
+  final: true
+  copy_test_source_files: true
+  flow_run_id: github_41900819592
+  remote_url: https://github.com/conda-forge/blas-feedstock
+  sha: 6f8ce1ca499857bdc459fcff324bdb4512c9d8d9

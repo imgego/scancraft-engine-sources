@@ -1,0 +1,63 @@
+# This file created by conda-build 26.9.1
+# ------------------------------------------------
+
+package:
+  name: libre2-11
+  version: 2026.12.08
+source:
+  url: http://github.com/google/re2/archive/2026-12-08.tar.gz
+  sha256: d1f900f69d85bf46f5c3245b447d19f1830cc0d965bc8a5554545489d5244e0e
+build:
+  run_exports:
+    - libre2-11 >=2026.12.8
+  number: 0
+  string: haee1704_0
+requirements:
+  build:
+    - vs2022_win-64 19.44.35207 h549d598_46
+    - vs_win-64 2022.14 h549d598_46
+    - vswhere 3.1.7 h40126e0_1
+  host:
+    - libabseil 20260817.0 cxx17_h45f70d9_2
+    - ucrt 10.0.26100.0 h57928b3_0
+    - vc 14.5 h17caf24_46
+    - vc14_runtime 14.52.37029 h0e191be_46
+    - vcomp14 14.52.37029 h54d7a3b_46
+  run_constrained:
+    - re2 2026.12.08.*
+  run:
+    - libabseil =*=cxx17*
+    - libabseil >=20260817.0,<20260818.0a0
+    - ucrt >=10.0.20348.0
+    - vc >=14.3,<15
+    - vc14_runtime >=14.44.35211
+test:
+  commands:
+    - if not exist %LIBRARY_BIN%\re2.dll exit 1
+    - if exist %LIBRARY_LIB%\re2.lib exit 1
+about:
+  home: https://github.com/google/re2/
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: 'RE2 is a fast, safe, thread-friendly alternative to backtracking regular
+    expression
+
+    engines like those used in PCRE, Perl, and Python. It is a C++ library.
+
+    '
+  dev_url: https://github.com/google/re2/
+extra:
+  recipe-maintainers:
+    - h-vetinari
+    - isuruf
+    - kszucs
+    - pitrou
+    - scopatz
+    - wesm
+    - xhochy
+  feedstock-name: re2
+  final: true
+  copy_test_source_files: true
+  flow_run_id: github_48174208980
+  remote_url: https://github.com/conda-forge/re2-feedstock
+  sha: 9c50fa5f5a62cb0b3782c9f34ac1310146468f87

@@ -1,0 +1,787 @@
+recipe:
+  schema_version: 1
+  context:
+    version: 7.10.1
+    build: 2
+    amd_version: 3.3.3
+    btf_version: 2.3.2
+    camd_version: 3.3.3
+    ccolamd_version: 3.3.4
+    cholmod_version: 5.3.1
+    colamd_version: 3.3.4
+    cxsparse_version: 4.4.1
+    klu_version: 2.3.5
+    ldl_version: 3.3.2
+    mongoose_version: 3.3.4
+    paru_version: 1.0.0
+    rbio_version: 4.3.4
+    spex_version: 3.2.3
+    spqr_version: 4.3.4
+    umfpack_version: 6.3.5
+    version_major: 7
+    version_minor: 10
+    version_patch: 1
+    build_offset: '7100100'
+  package:
+    name: libcolamd
+    version: 3.3.4
+  source:
+  - url: https://github.com/DrTimothyAldenDavis/SuiteSparse/archive/v7.10.1.tar.gz
+    sha256: 9e2974e22dba26a3cffe269731339ae8e01365cfe921b06be6359902bd05862c
+  build:
+    number: 7100102
+    string: h8c1c262_7100102
+    script:
+      env:
+        SUBPKG_DIR: COLAMD
+      file: build-one
+    variant:
+      down_prioritize_variant: 0
+  requirements:
+    build:
+    - vs2019_win-64
+    - vs_win-64
+    - cmake
+    - ninja
+    - pkg-config
+    host:
+    - pin_subpackage:
+        name: libsuitesparseconfig
+        exact: true
+    run_exports:
+      weak:
+      - pin_subpackage:
+          name: libcolamd
+          lower_bound: x.x.x.x.x.x
+          upper_bound: x
+  tests:
+  - package_contents:
+      lib:
+      - colamd
+  about:
+    homepage: http://faculty.cse.tamu.edu/davis/suitesparse.html
+    repository: https://github.com/DrTimothyAldenDavis/SuiteSparse
+    license: BSD-3-Clause
+    license_file:
+    - COLAMD/Doc/License.txt
+    summary: A suite of sparse matrix algorithms
+  extra:
+    recipe-maintainers:
+    - grlee77
+    - jakirkham
+    - basnijholt
+    - minrk
+    - jayfurmanek
+build_configuration:
+  target_platform: win-64
+  host_platform:
+    platform: win-64
+    virtual_packages:
+    - __win=10.0.20348=0
+    - __archspec=1=x86_64_v4
+  build_platform:
+    platform: win-64
+    virtual_packages:
+    - __win=10.0.20348=0
+    - __archspec=1=x86_64_v4
+  variant:
+    c_compiler: vs2019
+    c_stdlib: vs
+    channel_targets: conda-forge main
+    libsuitesparseconfig: 7.10.1 h0795de7_7100102
+    target_platform: win-64
+  hash:
+    hash: 8c1c262
+  directories:
+    host_prefix: D:\bld\bld\rattler-build_libcolamd_1742288893\h_env
+    build_prefix: D:\bld\bld\rattler-build_libcolamd_1742288893\build_env
+    work_dir: D:\bld\bld\rattler-build_libcolamd_1742288893\work
+    build_dir: D:\bld\bld\rattler-build_libcolamd_1742288893
+  channels:
+  - https://conda.anaconda.org/conda-forge
+  channel_priority: strict
+  solve_strategy: highest
+  timestamp: 2025-03-18T09:08:13.863213500Z
+  subpackages:
+    libcolamd:
+      name: libcolamd
+      version: 3.3.4
+      build_string: h8c1c262_7100102
+    libcxsparse:
+      name: libcxsparse
+      version: 4.4.1
+      build_string: h8c1c262_7100102
+    libldl:
+      name: libldl
+      version: 3.3.2
+      build_string: h8c1c262_7100102
+    librbio:
+      name: librbio
+      version: 4.3.4
+      build_string: h8c1c262_7100102
+    libsuitesparseconfig:
+      name: libsuitesparseconfig
+      version: 7.10.1
+      build_string: h0795de7_7100102
+    suitesparse-mongoose:
+      name: suitesparse-mongoose
+      version: 3.3.4
+      build_string: h40ae9f3_7100102
+  packaging_settings:
+    archive_type: conda
+    compression_level: 15
+finalized_dependencies:
+  build:
+    specs:
+    - source: vs2019_win-64
+    - source: vs_win-64
+    - source: cmake
+    - source: ninja
+    - source: pkg-config
+    resolved:
+    - build: h7dcff83_24
+      build_number: 24
+      constrains:
+      - vs_win-64 2019.11
+      depends:
+      - vswhere
+      license: BSD-3-Clause
+      license_family: BSD
+      md5: 41aaa71a5d4f668f5795c0647eeea776
+      name: vs2019_win-64
+      run_exports:
+        strong:
+        - vc >=14.2,<15
+        - vc14_runtime >=14.29.30139
+        - ucrt >=10.0.20348.0
+      sha256: 4125acd871ba3498f25799b1999bf0fa4d80b0b353eb56ac170809f9eda19dd1
+      size: 20377
+      subdir: win-64
+      timestamp: 1737627273487
+      track_features: vc14
+      version: 19.29.30139
+      fn: vs2019_win-64-19.29.30139-h7dcff83_24.conda
+      url: https://conda.anaconda.org/conda-forge/win-64/vs2019_win-64-19.29.30139-h7dcff83_24.conda
+      channel: https://conda.anaconda.org/conda-forge/
+    - build: h7dcff83_24
+      build_number: 24
+      depends:
+      - vs2019_win-64 19.29.30139.*
+      license: BSD-3-Clause
+      license_family: BSD
+      md5: 4b2abefc66407e5ea1c6bd3030254a06
+      name: vs_win-64
+      run_exports:
+        strong:
+        - vc >=14.2,<15
+        - vc14_runtime >=14.29.30139
+        - ucrt >=10.0.20348.0
+      sha256: 8b829e3993b1640aecc093457ac797661eb2c37a0812fea1b1b8dd493edb1ceb
+      size: 17838
+      subdir: win-64
+      timestamp: 1737627274565
+      track_features: vc14
+      version: '2019.11'
+      fn: vs_win-64-2019.11-h7dcff83_24.conda
+      url: https://conda.anaconda.org/conda-forge/win-64/vs_win-64-2019.11-h7dcff83_24.conda
+      channel: https://conda.anaconda.org/conda-forge/
+    - build: hff78f93_0
+      build_number: 0
+      depends:
+      - bzip2 >=1.0.8,<2.0a0
+      - libcurl >=8.12.1,<9.0a0
+      - libexpat >=2.6.4,<3.0a0
+      - liblzma >=5.6.4,<6.0a0
+      - libuv >=1.50.0,<2.0a0
+      - libzlib >=1.3.1,<2.0a0
+      - ucrt >=10.0.20348.0
+      - vc14_runtime >=14.29.30139
+      - zstd >=1.5.7,<1.6.0a0
+      license: BSD-3-Clause
+      license_family: BSD
+      md5: 9221eb014513c974692d81d0db4b486c
+      name: cmake
+      sha256: 12fea0a0f8e0b6eaccdb919d3039e4f8da2889bdfee0941a4c160913105adc33
+      size: 14271971
+      subdir: win-64
+      timestamp: 1740468587344
+      version: 3.31.6
+      fn: cmake-3.31.6-hff78f93_0.conda
+      url: https://conda.anaconda.org/conda-forge/win-64/cmake-3.31.6-hff78f93_0.conda
+      channel: https://conda.anaconda.org/conda-forge/
+    - build: h2466b09_0
+      build_number: 0
+      depends:
+      - ucrt >=10.0.20348.0
+      - vc >=14.2,<15
+      - vc14_runtime >=14.29.30139
+      license: MIT
+      license_family: MIT
+      md5: a63a1ec1e8d017d1b9894aed98c419da
+      name: libuv
+      run_exports:
+        weak:
+        - libuv >=1.50.0,<2.0a0
+      sha256: aeb71b2a2973ffed6d639ace6c1afef1a337836425e637d2320f3166dbaa5c80
+      size: 291944
+      subdir: win-64
+      timestamp: 1737017103042
+      version: 1.50.0
+      fn: libuv-1.50.0-h2466b09_0.conda
+      url: https://conda.anaconda.org/conda-forge/win-64/libuv-1.50.0-h2466b09_0.conda
+      channel: https://conda.anaconda.org/conda-forge/
+    - build: h2466b09_0
+      build_number: 0
+      depends:
+      - ucrt >=10.0.20348.0
+      - vc >=14.2,<15
+      - vc14_runtime >=14.29.30139
+      license: 0BSD
+      md5: c48f6ad0ef0a555b27b233dfcab46a90
+      name: liblzma
+      run_exports:
+        weak:
+        - liblzma >=5.6.4,<6.0a0
+      sha256: 3f552b0bdefdd1459ffc827ea3bf70a6a6920c7879d22b6bfd0d73015b55227b
+      size: 104465
+      subdir: win-64
+      timestamp: 1738525557254
+      version: 5.6.4
+      fn: liblzma-5.6.4-h2466b09_0.conda
+      url: https://conda.anaconda.org/conda-forge/win-64/liblzma-5.6.4-h2466b09_0.conda
+      channel: https://conda.anaconda.org/conda-forge/
+    - build: he0c23c2_0
+      build_number: 0
+      constrains:
+      - expat 2.6.4.*
+      depends:
+      - ucrt >=10.0.20348.0
+      - vc >=14.2,<15
+      - vc14_runtime >=14.29.30139
+      license: MIT
+      license_family: MIT
+      md5: eb383771c680aa792feb529eaf9df82f
+      name: libexpat
+      sha256: 0c0447bf20d1013d5603499de93a16b6faa92d7ead870d96305c0f065b6a5a12
+      size: 139068
+      subdir: win-64
+      timestamp: 1730967442102
+      version: 2.6.4
+      fn: libexpat-2.6.4-he0c23c2_0.conda
+      url: https://conda.anaconda.org/conda-forge/win-64/libexpat-2.6.4-he0c23c2_0.conda
+      channel: https://conda.anaconda.org/conda-forge/
+    - build: h88aaa65_0
+      build_number: 0
+      depends:
+      - krb5 >=1.21.3,<1.22.0a0
+      - libssh2 >=1.11.1,<2.0a0
+      - libzlib >=1.3.1,<2.0a0
+      - ucrt >=10.0.20348.0
+      - vc >=14.2,<15
+      - vc14_runtime >=14.29.30139
+      license: curl
+      license_family: MIT
+      md5: 2b1c729d91f3b07502981b6e0c7727cc
+      name: libcurl
+      run_exports:
+        weak:
+        - libcurl >=8.12.1,<9.0a0
+      sha256: 4c8e62fd32d59e5fbfad0f37e33083928bbb3c8800258650d4e7911e6f6fd1aa
+      size: 349696
+      subdir: win-64
+      timestamp: 1739512628733
+      version: 8.12.1
+      fn: libcurl-8.12.1-h88aaa65_0.conda
+      url: https://conda.anaconda.org/conda-forge/win-64/libcurl-8.12.1-h88aaa65_0.conda
+      channel: https://conda.anaconda.org/conda-forge/
+    - build: he619c9f_0
+      build_number: 0
+      depends:
+      - libzlib >=1.3.1,<2.0a0
+      - openssl >=3.4.0,<4.0a0
+      - ucrt >=10.0.20348.0
+      - vc >=14.2,<15
+      - vc14_runtime >=14.29.30139
+      license: BSD-3-Clause
+      license_family: BSD
+      md5: af0cbf037dd614c34399b3b3e568c557
+      name: libssh2
+      run_exports:
+        weak:
+        - libssh2 >=1.11.1,<2.0a0
+      sha256: 4b3256bd2b4e4b3183005d3bd8826d651eccd1a4740b70625afa2b7e7123d191
+      size: 291889
+      subdir: win-64
+      timestamp: 1732349796504
+      version: 1.11.1
+      fn: libssh2-1.11.1-he619c9f_0.conda
+      url: https://conda.anaconda.org/conda-forge/win-64/libssh2-1.11.1-he619c9f_0.conda
+      channel: https://conda.anaconda.org/conda-forge/
+    - build: hdf4eb48_0
+      build_number: 0
+      depends:
+      - openssl >=3.3.1,<4.0a0
+      - ucrt >=10.0.20348.0
+      - vc >=14.2,<15
+      - vc14_runtime >=14.29.30139
+      license: MIT
+      license_family: MIT
+      md5: 31aec030344e962fbd7dbbbbd68e60a9
+      name: krb5
+      run_exports:
+        weak:
+        - krb5 >=1.21.3,<1.22.0a0
+      sha256: 18e8b3430d7d232dad132f574268f56b3eb1a19431d6d5de8c53c29e6c18fa81
+      size: 712034
+      subdir: win-64
+      timestamp: 1719463874284
+      version: 1.21.3
+      fn: krb5-1.21.3-hdf4eb48_0.conda
+      url: https://conda.anaconda.org/conda-forge/win-64/krb5-1.21.3-hdf4eb48_0.conda
+      channel: https://conda.anaconda.org/conda-forge/
+    - build: hc790b64_0
+      build_number: 0
+      depends:
+      - ucrt >=10.0.20348.0
+      - vc >=14.2,<15
+      - vc14_runtime >=14.29.30139
+      license: Apache-2.0
+      license_family: Apache
+      md5: a557dde55343e03c68cd7e29e7f87279
+      name: ninja
+      sha256: b821cb72cb3ef08fab90a9bae899510e6cf3c23b5da6070d1ec30099dfe6a5be
+      size: 285150
+      subdir: win-64
+      timestamp: 1715441052517
+      version: 1.12.1
+      fn: ninja-1.12.1-hc790b64_0.conda
+      url: https://conda.anaconda.org/conda-forge/win-64/ninja-1.12.1-hc790b64_0.conda
+      channel: https://conda.anaconda.org/conda-forge/
+    - build: h88c491f_1009
+      build_number: 1009
+      depends:
+      - libglib >=2.80.3,<3.0a0
+      - ucrt >=10.0.20348.0
+      - vc >=14.2,<15
+      - vc14_runtime >=14.29.30139
+      license: GPL-2.0-or-later
+      license_family: GPL
+      md5: 122d6514d415fbe02c9b58aee9f6b53e
+      name: pkg-config
+      sha256: 86b0c40c8b569dbc164cb1de098ddabf4c240a5e8f38547aab00493891fa67f3
+      size: 36118
+      subdir: win-64
+      timestamp: 1720806338740
+      version: 0.29.2
+      fn: pkg-config-0.29.2-h88c491f_1009.conda
+      url: https://conda.anaconda.org/conda-forge/win-64/pkg-config-0.29.2-h88c491f_1009.conda
+      channel: https://conda.anaconda.org/conda-forge/
+    - build: h57928b3_0
+      build_number: 0
+      depends: []
+      license: MIT
+      license_family: MIT
+      md5: ba83df93b48acfc528f5464c9a882baa
+      name: vswhere
+      sha256: 8caeda9c0898cb8ee2cf4f45640dbbbdf772ddc01345cfb0f7b352c58b4d8025
+      size: 219013
+      subdir: win-64
+      timestamp: 1719460515960
+      version: 3.1.7
+      fn: vswhere-3.1.7-h57928b3_0.conda
+      url: https://conda.anaconda.org/conda-forge/win-64/vswhere-3.1.7-h57928b3_0.conda
+      channel: https://conda.anaconda.org/conda-forge/
+    - build: h2466b09_7
+      build_number: 7
+      depends:
+      - ucrt >=10.0.20348.0
+      - vc >=14.2,<15
+      - vc14_runtime >=14.29.30139
+      license: bzip2-1.0.6
+      license_family: BSD
+      md5: 276e7ffe9ffe39688abc665ef0f45596
+      name: bzip2
+      run_exports:
+        weak:
+        - bzip2 >=1.0.8,<2.0a0
+      sha256: 35a5dad92e88fdd7fc405e864ec239486f4f31eec229e31686e61a140a8e573b
+      size: 54927
+      subdir: win-64
+      timestamp: 1720974860185
+      version: 1.0.8
+      fn: bzip2-1.0.8-h2466b09_7.conda
+      url: https://conda.anaconda.org/conda-forge/win-64/bzip2-1.0.8-h2466b09_7.conda
+      channel: https://conda.anaconda.org/conda-forge/
+    - build: h2466b09_2
+      build_number: 2
+      constrains:
+      - zlib 1.3.1 *_2
+      depends:
+      - ucrt >=10.0.20348.0
+      - vc >=14.2,<15
+      - vc14_runtime >=14.29.30139
+      license: Zlib
+      license_family: Other
+      md5: 41fbfac52c601159df6c01f875de31b9
+      name: libzlib
+      run_exports:
+        weak:
+        - libzlib >=1.3.1,<2.0a0
+      sha256: ba945c6493449bed0e6e29883c4943817f7c79cbff52b83360f7b341277c6402
+      size: 55476
+      subdir: win-64
+      timestamp: 1727963768015
+      version: 1.3.1
+      fn: libzlib-1.3.1-h2466b09_2.conda
+      url: https://conda.anaconda.org/conda-forge/win-64/libzlib-1.3.1-h2466b09_2.conda
+      channel: https://conda.anaconda.org/conda-forge/
+    - build: h57928b3_1
+      build_number: 1
+      constrains:
+      - vs2015_runtime >=14.29.30037
+      depends: []
+      license: LicenseRef-MicrosoftWindowsSDK10
+      md5: 6797b005cd0f439c4c5c9ac565783700
+      name: ucrt
+      sha256: db8dead3dd30fb1a032737554ce91e2819b43496a0db09927edf01c32b577450
+      size: 559710
+      subdir: win-64
+      timestamp: 1728377334097
+      version: 10.0.22621.0
+      fn: ucrt-10.0.22621.0-h57928b3_1.conda
+      url: https://conda.anaconda.org/conda-forge/win-64/ucrt-10.0.22621.0-h57928b3_1.conda
+      channel: https://conda.anaconda.org/conda-forge/
+    - build: hfd919c2_24
+      build_number: 24
+      constrains:
+      - vs2015_runtime 14.42.34438.* *_24
+      depends:
+      - ucrt >=10.0.20348.0
+      license: LicenseRef-MicrosoftVisualCpp2015-2022Runtime
+      license_family: Proprietary
+      md5: 5fceb7d965d59955888d9a9732719aa8
+      name: vc14_runtime
+      sha256: fb36814355ac12dcb4a55b75b5ef0d49ec219ad9df30d7955f2ace88bd6919c4
+      size: 751362
+      subdir: win-64
+      timestamp: 1741043402335
+      version: 14.42.34438
+      fn: vc14_runtime-14.42.34438-hfd919c2_24.conda
+      url: https://conda.anaconda.org/conda-forge/win-64/vc14_runtime-14.42.34438-hfd919c2_24.conda
+      channel: https://conda.anaconda.org/conda-forge/
+    - build: hbeecb71_1
+      build_number: 1
+      depends:
+      - libzlib >=1.3.1,<2.0a0
+      - ucrt >=10.0.20348.0
+      - vc >=14.2,<15
+      - vc14_runtime >=14.29.30139
+      license: BSD-3-Clause
+      license_family: BSD
+      md5: bf190adcc22f146d8ec66da215c9d78b
+      name: zstd
+      run_exports:
+        weak:
+        - zstd >=1.5.7,<1.6.0a0
+      sha256: a59b096b95f20910158c927797e9144ed9c7970f1b4aca58e6d6c8db9f653006
+      size: 353182
+      subdir: win-64
+      timestamp: 1740255407949
+      version: 1.5.7
+      fn: zstd-1.5.7-hbeecb71_1.conda
+      url: https://conda.anaconda.org/conda-forge/win-64/zstd-1.5.7-hbeecb71_1.conda
+      channel: https://conda.anaconda.org/conda-forge/
+    - build: hbf610ac_24
+      build_number: 24
+      depends:
+      - vc14_runtime >=14.42.34438
+      license: BSD-3-Clause
+      license_family: BSD
+      md5: 9098c5cfb418fc0b0204bf2efc1e9afa
+      name: vc
+      sha256: 8ef83b62f9f0b885882d0dd41cbe47c2308f7ac0537fd508a5bbe6d3953a176e
+      size: 17469
+      subdir: win-64
+      timestamp: 1741043406253
+      track_features: vc14
+      version: '14.3'
+      fn: vc-14.3-hbf610ac_24.conda
+      url: https://conda.anaconda.org/conda-forge/win-64/vc-14.3-hbf610ac_24.conda
+      channel: https://conda.anaconda.org/conda-forge/
+    - build: h7025463_1
+      build_number: 1
+      constrains:
+      - glib 2.82.2 *_1
+      depends:
+      - libffi >=3.4,<4.0a0
+      - libiconv >=1.17,<2.0a0
+      - libintl >=0.22.5,<1.0a0
+      - libzlib >=1.3.1,<2.0a0
+      - pcre2 >=10.44,<10.45.0a0
+      - ucrt >=10.0.20348.0
+      - vc >=14.2,<15
+      - vc14_runtime >=14.29.30139
+      license: LGPL-2.1-or-later
+      md5: 40596e78a77327f271acea904efdc911
+      name: libglib
+      run_exports:
+        weak:
+        - libglib >=2.82.2,<3.0a0
+      sha256: 77c4e6af9cc4e966a5100f48378ea3fb4ab7ed913f24af9217cc3a43242d65d5
+      size: 3783933
+      subdir: win-64
+      timestamp: 1737038122172
+      version: 2.82.2
+      fn: libglib-2.82.2-h7025463_1.conda
+      url: https://conda.anaconda.org/conda-forge/win-64/libglib-2.82.2-h7025463_1.conda
+      channel: https://conda.anaconda.org/conda-forge/
+    - build: h537db12_0
+      build_number: 0
+      depends:
+      - ucrt >=10.0.20348.0
+      - vc >=14.2,<15
+      - vc14_runtime >=14.29.30139
+      license: MIT
+      license_family: MIT
+      md5: 31d5107f75b2f204937728417e2e39e5
+      name: libffi
+      run_exports:
+        weak:
+        - libffi >=3.4,<4.0a0
+      sha256: 77922d8dd2faf88ac6accaeebf06409d1820486fde710cff6b554d12273e46be
+      size: 40830
+      subdir: win-64
+      timestamp: 1739260917585
+      version: 3.4.6
+      fn: libffi-3.4.6-h537db12_0.conda
+      url: https://conda.anaconda.org/conda-forge/win-64/libffi-3.4.6-h537db12_0.conda
+      channel: https://conda.anaconda.org/conda-forge/
+    - build: h135ad9c_1
+      build_number: 1
+      depends:
+      - ucrt >=10.0.20348.0
+      - vc >=14.2,<15
+      - vc14_runtime >=14.29.30139
+      license: LGPL-2.1-only
+      md5: 21fc5dba2cbcd8e5e26ff976a312122c
+      name: libiconv
+      run_exports:
+        weak:
+        - libiconv >=1.18,<2.0a0
+      sha256: ea5ed2b362b6dbc4ba7188eb4eaf576146e3dfc6f4395e9f0db76ad77465f786
+      size: 638142
+      subdir: win-64
+      timestamp: 1740128665984
+      version: '1.18'
+      fn: libiconv-1.18-h135ad9c_1.conda
+      url: https://conda.anaconda.org/conda-forge/win-64/libiconv-1.18-h135ad9c_1.conda
+      channel: https://conda.anaconda.org/conda-forge/
+    - build: h5728263_3
+      build_number: 3
+      depends:
+      - libiconv >=1.17,<2.0a0
+      license: LGPL-2.1-or-later
+      md5: 2cf0cf76cc15d360dfa2f17fd6cf9772
+      name: libintl
+      run_exports:
+        weak:
+        - libintl >=0.22.5,<1.0a0
+      sha256: c7e4600f28bcada8ea81456a6530c2329312519efcf0c886030ada38976b0511
+      size: 95568
+      subdir: win-64
+      timestamp: 1723629479451
+      version: 0.22.5
+      fn: libintl-0.22.5-h5728263_3.conda
+      url: https://conda.anaconda.org/conda-forge/win-64/libintl-0.22.5-h5728263_3.conda
+      channel: https://conda.anaconda.org/conda-forge/
+    - build: h3d7b363_2
+      build_number: 2
+      depends:
+      - bzip2 >=1.0.8,<2.0a0
+      - libzlib >=1.3.1,<2.0a0
+      - ucrt >=10.0.20348.0
+      - vc >=14.2,<15
+      - vc14_runtime >=14.29.30139
+      license: BSD-3-Clause
+      license_family: BSD
+      md5: a3a3baddcfb8c80db84bec3cb7746fb8
+      name: pcre2
+      run_exports:
+        weak:
+        - pcre2 >=10.44,<10.45.0a0
+      sha256: f4a12cbf8a7c5bfa2592b9dc92b492c438781898e5b02f397979b0be6e1b5851
+      size: 820831
+      subdir: win-64
+      timestamp: 1723489427046
+      version: '10.44'
+      fn: pcre2-10.44-h3d7b363_2.conda
+      url: https://conda.anaconda.org/conda-forge/win-64/pcre2-10.44-h3d7b363_2.conda
+      channel: https://conda.anaconda.org/conda-forge/
+    - build: ha4e3fda_0
+      build_number: 0
+      depends:
+      - ca-certificates
+      - ucrt >=10.0.20348.0
+      - vc >=14.2,<15
+      - vc14_runtime >=14.29.30139
+      license: Apache-2.0
+      license_family: Apache
+      md5: 0730f8094f7088592594f9bf3ae62b3f
+      name: openssl
+      run_exports:
+        weak:
+        - openssl >=3.4.1,<4.0a0
+      sha256: 56dcc2b4430bfc1724e32661c34b71ae33a23a14149866fc5645361cfd3b3a6a
+      size: 8515197
+      subdir: win-64
+      timestamp: 1739304103653
+      version: 3.4.1
+      fn: openssl-3.4.1-ha4e3fda_0.conda
+      url: https://conda.anaconda.org/conda-forge/win-64/openssl-3.4.1-ha4e3fda_0.conda
+      channel: https://conda.anaconda.org/conda-forge/
+    - build: h56e8100_0
+      build_number: 0
+      depends: []
+      license: ISC
+      md5: 5304a31607974dfc2110dfbb662ed092
+      name: ca-certificates
+      sha256: 1bedccdf25a3bd782d6b0e57ddd97cdcda5501716009f2de4479a779221df155
+      size: 158690
+      subdir: win-64
+      timestamp: 1738298232550
+      version: 2025.1.31
+      fn: ca-certificates-2025.1.31-h56e8100_0.conda
+      url: https://conda.anaconda.org/conda-forge/win-64/ca-certificates-2025.1.31-h56e8100_0.conda
+      channel: https://conda.anaconda.org/conda-forge/
+  host:
+    specs:
+    - pin_subpackage: libsuitesparseconfig
+      exact: true
+      spec: libsuitesparseconfig ==7.10.1 h0795de7_7100102
+    - spec: vc >=14.2,<15
+      from: build
+      run_export: vs2019_win-64
+    - spec: vc14_runtime >=14.29.30139
+      from: build
+      run_export: vs2019_win-64
+    - spec: ucrt >=10.0.20348.0
+      from: build
+      run_export: vs2019_win-64
+    - spec: vc >=14.2,<15
+      from: build
+      run_export: vs_win-64
+    - spec: vc14_runtime >=14.29.30139
+      from: build
+      run_export: vs_win-64
+    - spec: ucrt >=10.0.20348.0
+      from: build
+      run_export: vs_win-64
+    resolved:
+    - arch: x86_64
+      build: h0795de7_7100102
+      build_number: 7100102
+      depends:
+      - vc >=14.2,<15
+      - vc14_runtime >=14.29.30139
+      - ucrt >=10.0.20348.0
+      - vc >=14.2,<15
+      - vc14_runtime >=14.29.30139
+      - ucrt >=10.0.20348.0
+      license: BSD-3-Clause
+      md5: bd5a0476ad625b75629f2b1b136edf19
+      name: libsuitesparseconfig
+      platform: win
+      run_exports:
+        weak:
+        - libsuitesparseconfig >=7.10.1,<8.0a0
+      sha256: e3b31b63c3b345cbd6de40249161e7f22cd498b38db178446f9b1db2cf4a64d7
+      size: 44847
+      subdir: win-64
+      timestamp: 1742288893861
+      version: 7.10.1
+      fn: libsuitesparseconfig-7.10.1-h0795de7_7100102.conda
+      url: file:///D:/bld/win-64/libsuitesparseconfig-7.10.1-h0795de7_7100102.conda
+      channel: file:///D:/bld/
+    - build: hbf610ac_24
+      build_number: 24
+      depends:
+      - vc14_runtime >=14.42.34438
+      license: BSD-3-Clause
+      license_family: BSD
+      md5: 9098c5cfb418fc0b0204bf2efc1e9afa
+      name: vc
+      sha256: 8ef83b62f9f0b885882d0dd41cbe47c2308f7ac0537fd508a5bbe6d3953a176e
+      size: 17469
+      subdir: win-64
+      timestamp: 1741043406253
+      track_features: vc14
+      version: '14.3'
+      fn: vc-14.3-hbf610ac_24.conda
+      url: https://conda.anaconda.org/conda-forge/win-64/vc-14.3-hbf610ac_24.conda
+      channel: https://conda.anaconda.org/conda-forge/
+    - build: hfd919c2_24
+      build_number: 24
+      constrains:
+      - vs2015_runtime 14.42.34438.* *_24
+      depends:
+      - ucrt >=10.0.20348.0
+      license: LicenseRef-MicrosoftVisualCpp2015-2022Runtime
+      license_family: Proprietary
+      md5: 5fceb7d965d59955888d9a9732719aa8
+      name: vc14_runtime
+      sha256: fb36814355ac12dcb4a55b75b5ef0d49ec219ad9df30d7955f2ace88bd6919c4
+      size: 751362
+      subdir: win-64
+      timestamp: 1741043402335
+      version: 14.42.34438
+      fn: vc14_runtime-14.42.34438-hfd919c2_24.conda
+      url: https://conda.anaconda.org/conda-forge/win-64/vc14_runtime-14.42.34438-hfd919c2_24.conda
+      channel: https://conda.anaconda.org/conda-forge/
+    - build: h57928b3_1
+      build_number: 1
+      constrains:
+      - vs2015_runtime >=14.29.30037
+      depends: []
+      license: LicenseRef-MicrosoftWindowsSDK10
+      md5: 6797b005cd0f439c4c5c9ac565783700
+      name: ucrt
+      sha256: db8dead3dd30fb1a032737554ce91e2819b43496a0db09927edf01c32b577450
+      size: 559710
+      subdir: win-64
+      timestamp: 1728377334097
+      version: 10.0.22621.0
+      fn: ucrt-10.0.22621.0-h57928b3_1.conda
+      url: https://conda.anaconda.org/conda-forge/win-64/ucrt-10.0.22621.0-h57928b3_1.conda
+      channel: https://conda.anaconda.org/conda-forge/
+  run:
+    depends:
+    - spec: vc >=14.2,<15
+      from: build
+      run_export: vs2019_win-64
+    - spec: vc14_runtime >=14.29.30139
+      from: build
+      run_export: vs2019_win-64
+    - spec: ucrt >=10.0.20348.0
+      from: build
+      run_export: vs2019_win-64
+    - spec: vc >=14.2,<15
+      from: build
+      run_export: vs_win-64
+    - spec: vc14_runtime >=14.29.30139
+      from: build
+      run_export: vs_win-64
+    - spec: ucrt >=10.0.20348.0
+      from: build
+      run_export: vs_win-64
+    - spec: libsuitesparseconfig >=7.10.1,<8.0a0
+      from: host
+      run_export: libsuitesparseconfig
+    constraints: []
+    run_exports:
+      weak:
+      - libcolamd >=3.3.4,<4.0a0
+finalized_sources:
+- url: https://github.com/DrTimothyAldenDavis/SuiteSparse/archive/v7.10.1.tar.gz
+  sha256: 9e2974e22dba26a3cffe269731339ae8e01365cfe921b06be6359902bd05862c
+system_tools:
+  rattler-build: 0.39.0

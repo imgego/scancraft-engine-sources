@@ -1,0 +1,59 @@
+# This file created by conda-build 26.3.0
+# ------------------------------------------------
+
+package:
+  name: libcublas
+  version: 12.9.2.10
+source:
+  url: https://developer.download.nvidia.com/compute/cuda/redist/libcublas/windows-x86_64/libcublas-windows-x86_64-12.9.2.10-archive.zip
+  sha256: 62782c354e1536118caab8fe5fd295ac5fd9076e4814aba0bdaf032fe2b833ae
+build:
+  binary_relocation: false
+  number: 0
+  string: hac47afa_0
+requirements:
+  build:
+    - vs2022_win-64 19.44.35207 ha74f236_36
+    - vs_win-64 2022.14 ha74f236_36
+    - vswhere 3.1.7 h40126e0_1
+  host:
+    - cuda-version 12.9 h4f385c5_3
+    - ucrt 10.0.26100.0 h57928b3_0
+    - vc 14.3 h41ae7f8_36
+    - vc14_runtime 14.44.35208 h818238b_36
+    - vcomp14 14.44.35208 h818238b_36
+  run:
+    - cuda-nvrtc
+    - cuda-version >=12.9,<12.10.0a0
+    - ucrt >=10.0.20348.0
+    - vc >=14.3,<15
+    - vc14_runtime >=14.44.35208
+test:
+  requires: null
+  files:
+    - test-rpath.sh
+  commands:
+    - if not exist %LIBRARY_BIN%\cublas64_12.dll exit 1
+    - if not exist %LIBRARY_BIN%\cublasLt64_12.dll exit 1
+    - if not exist %LIBRARY_BIN%\nvblas64_12.dll exit 1
+about:
+  home: https://developer.nvidia.com/cublas
+  license: LicenseRef-NVIDIA-End-User-License-Agreement
+  license_file: LICENSE
+  license_url: https://docs.nvidia.com/cuda/eula/index.html
+  summary: An implementation of BLAS (Basic Linear Algebra Subprograms) on top of
+    the NVIDIA CUDA runtime.
+  description: 'The cuBLAS Library provides a GPU-accelerated implementation of the
+    basic linear algebra subroutines (BLAS).
+
+    '
+  doc_url: https://docs.nvidia.com/cuda/cublas/
+extra:
+  feedstock-name: libcublas
+  recipe-maintainers:
+    - conda-forge/cuda
+  final: true
+  copy_test_source_files: true
+  flow_run_id: azure_20260514.3.1
+  remote_url: https://github.com/conda-forge/libcublas-feedstock
+  sha: 6420b26c8ea636909fa8cd52c0d1b79157d7d72e

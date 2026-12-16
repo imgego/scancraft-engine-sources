@@ -1,0 +1,173 @@
+# This file created by conda-build 26.3.0
+# meta.yaml template originally from:
+# D:\a\1\s\recipe, last modified Tue May 19 06:33:37 2026
+# ------------------------------------------------
+
+package:
+  name: ceres-solver
+  version: 2.2.0
+source:
+  url: http://ceres-solver.org/ceres-solver-2.2.0.tar.gz
+  sha256: 48b2302a7986ece172898477c3bcd6deb8fb5cf19b3327bc49969aad4cede82d
+  patches:
+    - fix-eigen5.patch
+build:
+  number: '311'
+  string: gpugplh5affe8a_311
+  run_exports:
+    - ceres-solver >=2.2.0,<2.3.0a0
+    - eigen >=5.0.1,<5.0.2.0a0
+  ignore_run_exports_from:
+    - libblas
+requirements:
+  build:
+    - bzip2 1.0.8 h0ad9c76_9
+    - ca-certificates 2026.4.22 h4c7d964_0
+    - cmake 4.3.2 hdcbee5b_0
+    - cuda-cccl_win-64 12.9.27 h57928b3_0
+    - cuda-crt-dev_win-64 12.9.86 h57928b3_2
+    - cuda-crt-tools 12.9.86 h57928b3_2
+    - cuda-cudart 12.9.79 he0c23c2_0
+    - cuda-cudart-dev 12.9.79 he0c23c2_0
+    - cuda-cudart-dev_win-64 12.9.79 he0c23c2_0
+    - cuda-cudart-static 12.9.79 he0c23c2_0
+    - cuda-cudart-static_win-64 12.9.79 he0c23c2_0
+    - cuda-cudart_win-64 12.9.79 he0c23c2_0
+    - cuda-nvcc-dev_win-64 12.9.86 h36c15f3_2
+    - cuda-nvcc-impl 12.9.86 h53cbb54_2
+    - cuda-nvcc-tools 12.9.86 he0c23c2_2
+    - cuda-nvcc_win-64 12.9.86 hd70436c_6
+    - cuda-nvvm-dev_win-64 12.9.86 h57928b3_2
+    - cuda-nvvm-impl 12.9.86 h2466b09_2
+    - cuda-nvvm-tools 12.9.86 h2466b09_2
+    - cuda-version 12.9 h4f385c5_3
+    - krb5 1.22.2 h0ea6238_0
+    - libcurl 8.20.0 h8206538_0
+    - libexpat 2.8.0 hac47afa_0
+    - liblzma 5.8.3 hfd05255_0
+    - libnvptxcompiler-dev 12.9.86 h57928b3_2
+    - libnvptxcompiler-dev_win-64 12.9.86 h57928b3_2
+    - libssh2 1.11.1 h9aa295b_0
+    - libuv 1.51.0 hfd05255_1
+    - libzlib 1.3.2 hfd05255_2
+    - openssl 3.6.2 hf411b9b_0
+    - ucrt 10.0.26100.0 h57928b3_0
+    - vc 14.5 h1b7c187_36
+    - vc14_runtime 14.51.36231 h1b9f54f_36
+    - vcomp14 14.51.36231 h1b9f54f_36
+    - vs2022_win-64 19.44.35207 ha74f236_36
+    - vs_win-64 2022.14 ha74f236_36
+    - vswhere 3.1.7 h40126e0_1
+    - zstd 1.5.7 h534d264_6
+  host:
+    - _openmp_mutex 4.5 20_gnu
+    - cuda-cccl_win-64 12.9.27 h57928b3_0
+    - cuda-crt-dev_win-64 12.9.86 h57928b3_2
+    - cuda-cudart 12.9.79 he0c23c2_0
+    - cuda-cudart-dev 12.9.79 he0c23c2_0
+    - cuda-cudart-dev_win-64 12.9.79 he0c23c2_0
+    - cuda-cudart-static 12.9.79 he0c23c2_0
+    - cuda-cudart-static_win-64 12.9.79 he0c23c2_0
+    - cuda-cudart_win-64 12.9.79 he0c23c2_0
+    - cuda-nvrtc 12.9.86 hac47afa_1
+    - cuda-version 12.9 h4f385c5_3
+    - eigen 5.0.1 h5112557_0
+    - eigen-abi 5.0.1.100 hc11354d_0
+    - eigen-abi-devel 5.0.1.100 hae67d6e_0
+    - gflags 2.2.2 he0c23c2_1005
+    - glog 0.7.1 h3ff59bf_0
+    - gmp 6.3.0 hfeafd45_2
+    - libamd 3.3.3 h60129d2_7100102
+    - libblas 3.9.0 13_h6c93730_netlib
+    - libbtf 2.3.2 h8c1c262_7100102
+    - libcamd 3.3.3 h8c1c262_7100102
+    - libcblas 3.9.0 13_hc41557d_netlib
+    - libccolamd 3.3.4 h8c1c262_7100102
+    - libcholmod 5.3.1 hdf2ebef_7100102
+    - libcolamd 3.3.4 h8c1c262_7100102
+    - libcublas 12.9.2.10 hac47afa_0
+    - libcublas-dev 12.9.2.10 hac47afa_0
+    - libcusolver 11.7.5.82 hac47afa_2
+    - libcusolver-dev 11.7.5.82 hac47afa_2
+    - libcusparse 12.5.10.65 hac47afa_2
+    - libcusparse-dev 12.5.10.65 hac47afa_2
+    - libcxsparse 4.4.1 h8c1c262_7100102
+    - libgcc 15.2.0 h8ee18e1_19
+    - libgomp 15.2.0 h8ee18e1_19
+    - libklu 2.3.5 h77a2eaa_7100102
+    - liblapack 3.9.0 13_h018ca30_netlib
+    - libldl 3.3.2 h8c1c262_7100102
+    - libnvjitlink 12.9.86 hac47afa_2
+    - libparu 1.0.0 hd80212b_7100102
+    - librbio 4.3.4 h8c1c262_7100102
+    - libspex 3.2.3 h2f847cc_7100102
+    - libspqr 4.3.4 h60c7c62_7100102
+    - libsuitesparseconfig 7.10.1 h0795de7_7100102
+    - libumfpack 6.3.5 h4ca129d_7100102
+    - libwinpthread 12.0.0.r4.gg4f2fc60ca h57928b3_10
+    - metis 5.1.0 h17e2fc9_1007
+    - mpfr 4.2.2 h883a981_0
+    - suitesparse 7.10.1 hfa24a04_7100102
+    - ucrt 10.0.26100.0 h57928b3_0
+    - vc 14.5 h1b7c187_36
+    - vc14_runtime 14.51.36231 h1b9f54f_36
+    - vcomp14 14.51.36231 h1b9f54f_36
+  run:
+    - __cuda >=12.9
+    - cuda-cudart >=12.9.79,<13.0a0
+    - cuda-version >=12.9,<13
+    - eigen >=5.0.1,<5.0.2.0a0
+    - eigen-abi >=5.0.1.100,<5.0.1.101.0a0
+    - glog >=0.7.1,<0.8.0a0
+    - libamd >=3.3.3,<4.0a0
+    - libbtf >=2.3.2,<3.0a0
+    - libcamd >=3.3.3,<4.0a0
+    - libccolamd >=3.3.4,<4.0a0
+    - libcholmod >=5.3.1,<6.0a0
+    - libcolamd >=3.3.4,<4.0a0
+    - libcublas >=12.9.2.10,<13.0a0
+    - libcusolver >=11.7.5.82,<12.0a0
+    - libcusparse >=12.5.10.65,<13.0a0
+    - libcxsparse >=4.4.1,<5.0a0
+    - libklu >=2.3.5,<3.0a0
+    - liblapack >=3.9.0,<4.0a0
+    - libldl >=3.3.2,<4.0a0
+    - libparu >=1.0.0,<2.0a0
+    - librbio >=4.3.4,<5.0a0
+    - libspex >=3.2.3,<4.0a0
+    - libspqr >=4.3.4,<5.0a0
+    - libsuitesparseconfig >=7.10.1,<8.0a0
+    - libumfpack >=6.3.5,<7.0a0
+    - metis >=5.1.0,<5.1.1.0a0
+    - suitesparse >=7.10.1,<8.0a0
+    - ucrt >=10.0.20348.0
+    - vc >=14.3,<15
+    - vc14_runtime >=14.44.35208
+test:
+  requires:
+    - cmake
+    - cuda-nvcc_win-64 12.9.*
+    - vs2022_win-64
+  files:
+    - tests/
+  source_files:
+    - examples/helloworld.cc
+  commands:
+    - if not exist %PREFIX%\\Library\\include\\ceres\\ceres.h exit 1
+    - if not exist %PREFIX%\\Library\\lib\\ceres.lib exit 1
+    - if not exist %PREFIX%\\Library\\bin\\ceres.dll exit 1
+about:
+  home: http://ceres-solver.org
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: A large scale non-linear optimization library
+extra:
+  recipe-maintainers:
+    - hobu
+    - jschueller
+    - seanyen
+  final: true
+  copy_test_source_files: true
+  flow_run_id: azure_20260519.2.1
+  remote_url: https://github.com/conda-forge/ceres-solver-feedstock
+  sha: 2cc7f1045b6f0903b96f33c8a2e9fb3449130a43

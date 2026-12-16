@@ -1,0 +1,77 @@
+{% set name = "DCMTK" %}
+{% set version = "3.7.0" %}
+{% set libraries = [
+  "ofstd", "oflog", "dcmdata", "i2d", "dcmimgle", "dcmimage", "ijg8", "ijg12",
+  "ijg16", "dcmjpeg", "dcmtkcharls", "dcmjpls", "dcmnet", "dcmtls", "dcmsr",
+  "cmr", "dcmdsig", "dcmwlm", "dcmqrdb", "dcmpstat", "dcmrt", "dcmiod",
+  "dcmfg", "dcmseg", "dcmtract", "dcmpmap", "dcmect" ]
+%}
+{% set SO_MAJOR = "20" %}
+
+package:
+  name: {{ name | lower }}
+  version: {{ version }}
+
+source:
+  url: https://dicom.offis.de/download/dcmtk/dcmtk{{ version | replace('.','') }}/dcmtk-{{ version }}.tar.gz
+  sha256: f103df876040a4f904f01d2464f7868b4feb659d8cd3f46a5f1f61aa440be415
+  patches:
+    # CMake doesn't add tiff library to linker on windows for some reason; apply the patch
+    # only on windows because either style is incompatible for the other platforms, see
+    # https://github.com/conda-forge/libtiff-feedstock/pull/110
+    - patches/0001-link-to-TIFF-tiff-directly.patch  # [win]
+
+build:
+  number: 0
+  run_exports:
+    - {{ pin_subpackage(name|lower, max_pin='x.x') }}
+
+requirements:
+  build:
+    - {{ stdlib('c') }}
+    - {{ compiler('cxx') }}
+    - {{ compiler('c') }}
+    - cmake
+    - ninja
+  host:
+    - libpng
+    - libtiff
+    - libxml2-devel
+    - openssl
+    - zlib
+
+test:
+  commands:
+    - dcmdump --help
+    - test -f $PREFIX/include/dcmtk/ofstd/ofstd.h  # [unix]
+    - if not exist %LIBRARY_INC%\\dcmtk\\ofstd\\ofstd.h exit 1  # [win]
+    {% for library in libraries %}
+    - test -f $PREFIX/lib/lib{{ library }}.so.{{ SO_MAJOR }}  # [linux]
+    - test -f $PREFIX/lib/lib{{ library }}.{{ SO_MAJOR }}.dylib  # [mac]
+    - if not exist %LIBRARY_BIN%\\{{ library }}.dll exit 1  # [win]
+    - if not exist %LIBRARY_LIB%\\{{ library }}.lib exit 1  # [win]
+    {% endfor %}
+    - test -f $PREFIX/lib/pkgconfig/dcmtk.pc  # [unix]
+    - if not exist %LIBRARY_LIB%\\pkgconfig\\dcmtk.pc exit 1  # [win]
+    - test -f $PREFIX/lib/cmake/dcmtk/DCMTKConfig.cmake  # [unix]
+    - if not exist %LIBRARY_PREFIX%\\cmake\\DCMTKConfig.cmake exit 1  # [win]
+
+about:
+  home: http://dicom.offis.de
+  summary: OFFIS DICOM toolkit
+  description: |
+    DCMTK is a collection of libraries and applications implementing large 
+    parts the DICOM standard. It includes software for examining, constructing 
+    and converting DICOM image files, handling offline media, sending and 
+    receiving images over a network connection, as well as demonstrative image 
+    storage and worklist servers. DCMTK is is written in a mixture of ANSI C 
+    and C++. 
+  license: BSD-3-Clause
+  license_file: COPYRIGHT
+  # can be cloned from https://git.dcmtk.org/dcmtk
+  dev_url: "https://git.dcmtk.org/"
+
+extra:
+  recipe-maintainers:
+    - lamyj
+    - martin-g

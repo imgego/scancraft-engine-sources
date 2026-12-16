@@ -1,0 +1,61 @@
+# This file created by conda-build 26.9.1
+# ------------------------------------------------
+
+package:
+  name: liblzma
+  version: 5.8.5
+source:
+  url: https://github.com/tukaani-project/xz/releases/download/v5.8.5/xz-5.8.5.tar.gz
+  sha256: 7393bd41ebac79c9817547f27b599a55db5574978f5902453f5a9e6665fec789
+build:
+  run_exports:
+    - liblzma >=5.8.5,<6.0a0
+  number: 0
+  string: h6590445_0
+requirements:
+  build:
+    - cmake-no-system 4.5.1 he7359fe_0
+    - ninja 1.13.2 h477610d_1
+    - ucrt 10.0.26100.0 h57928b3_0
+    - vc 14.5 h17caf24_45
+    - vc14_runtime 14.52.37029 hfcedb63_45
+    - vcomp14 14.52.37029 h54d7a3b_45
+    - vs2022_win-64 19.44.35207 h549d598_45
+    - vs_win-64 2022.14 h549d598_45
+    - vswhere 3.1.7 h40126e0_1
+  run_constrained:
+    - xz 5.8.5.*
+  host:
+    - ucrt 10.0.26100.0 h57928b3_0
+    - vc 14.5 h17caf24_45
+    - vc14_runtime 14.52.37029 hfcedb63_45
+    - vcomp14 14.52.37029 h54d7a3b_45
+  run:
+    - ucrt >=10.0.20348.0
+    - vc >=14.3,<15
+    - vc14_runtime >=14.44.35211
+test:
+  commands:
+    - if not exist %LIBRARY_PREFIX%\bin\liblzma.dll exit 1
+    - if exist %LIBRARY_PREFIX%\lib\lzma.lib exit 1
+about:
+  home: http://tukaani.org/xz/
+  dev_url: http://git.tukaani.org/
+  summary: a compression library with an API similar to that of zlib
+  license: 0BSD
+  license_file:
+    - COPYING
+    - COPYING.0BSD
+extra:
+  recipe-maintainers:
+    - mingwandroid
+    - msarahan
+    - nehaljwani
+    - ocefpaf
+    - scopatz
+    - xhochy
+  final: true
+  copy_test_source_files: true
+  flow_run_id: github_47403996810
+  remote_url: https://github.com/conda-forge/xz-feedstock
+  sha: 7870f1b83ce380ed391fe0e49e0ee38eb9e92d18
